@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, PiggyBank, Plus, Utensils, Wallet } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import { BucketDeleteButton } from "@/components/features/buckets/bucket-delete-button";
 import { BucketFormDialog } from "@/components/features/buckets/bucket-form-dialog";
 import { RealtimeDailyAllowance } from "@/components/features/buckets/realtime-daily-allowance";
@@ -10,6 +10,7 @@ import { ExpenseList } from "@/components/features/expenses/expense-list";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { BucketIcon } from "@/lib/bucket-icons";
 import { formatIDR, formatPeriodRangeID } from "@/lib/format";
 import { requireSessionUser } from "@/lib/session";
 import { getBucketDetail } from "@/services/bucket.service";
@@ -42,13 +43,6 @@ export default async function BucketDetailPage({
       ? "#d97706"
       : bucket.color;
 
-  const PocketIcon =
-    bucket.type === "SAVING"
-      ? PiggyBank
-      : bucket.isDailyFood
-        ? Utensils
-        : Wallet;
-
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -72,17 +66,20 @@ export default async function BucketDetailPage({
             bucket={{
               id: bucket.id,
               name: bucket.name,
-              type: bucket.type,
+              systemKey: bucket.systemKey,
+              icon: bucket.icon,
               allocatedAmount: bucket.allocatedAmount,
               color: bucket.color,
             }}
           />
-          <BucketDeleteButton
-            bucketId={bucket.id}
-            bucketName={bucket.name}
-            expenseCount={bucket.expenseCount}
-            redirectAfterDelete={true}
-          />
+          {!bucket.isSystem && (
+            <BucketDeleteButton
+              bucketId={bucket.id}
+              bucketName={bucket.name}
+              expenseCount={bucket.expenseCount}
+              redirectAfterDelete={true}
+            />
+          )}
         </div>
       </div>
 
@@ -97,7 +94,11 @@ export default async function BucketDetailPage({
                 color: bucket.color,
               }}
             >
-              <PocketIcon className="h-5 w-5" />
+              <BucketIcon
+                icon={bucket.icon}
+                systemKey={bucket.systemKey}
+                className="h-5 w-5"
+              />
             </span>
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -194,7 +195,10 @@ export default async function BucketDetailPage({
               buckets={siblingBuckets}
               defaultBucketId={bucket.id}
               trigger={
-                <Button size="default" className="h-11 w-full gap-1.5 rounded-xl font-semibold">
+                <Button
+                  size="default"
+                  className="h-11 w-full gap-1.5 rounded-xl font-semibold"
+                >
                   <Plus className="h-4 w-4" />
                   <span>Catat Pengeluaran di {bucket.name}</span>
                 </Button>

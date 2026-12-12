@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Plus, Pencil } from "lucide-react";
+import { Loader2, Pencil, Plus, ShieldCheck } from "lucide-react";
 import {
   createPeriodAction,
   updatePeriodAction,
@@ -60,10 +60,8 @@ export function PeriodFormDialog({
 }: PeriodFormDialogProps) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
-  const [copyFromPeriodId, setCopyFromPeriodId] = React.useState<string>("none");
-  const [useStarterBuckets, setUseStarterBuckets] = React.useState<boolean>(
-    existingPeriods.length === 0
-  );
+  const [copyFromPeriodId, setCopyFromPeriodId] =
+    React.useState<string>("none");
 
   const defaults = React.useMemo(() => getDefaultMonthPeriod(), []);
 
@@ -80,7 +78,9 @@ export function PeriodFormDialog({
         if (res.success) {
           setOpen(false);
           if (redirectOnCreate && res.data?.periodId) {
-            router.push(`/?periodId=${encodeURIComponent(res.data.periodId)}`);
+            router.push(
+              `/?periodId=${encodeURIComponent(res.data.periodId)}`
+            );
           }
         }
         return res;
@@ -115,13 +115,18 @@ export function PeriodFormDialog({
       <DialogTrigger asChild>
         {trigger ??
           (mode === "create" ? (
-            <Button size="sm" className="gap-1.5">
+            <Button size="sm" className="gap-1.5 rounded-xl">
               <Plus className="h-4 w-4" />
               <span>Periode Baru</span>
             </Button>
           ) : (
-            <Button variant="ghost" size="icon" aria-label="Edit periode">
-              <Pencil className="h-4 w-4" />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-900"
+              aria-label="Edit periode"
+            >
+              <Pencil className="h-3.5 w-3.5" />
             </Button>
           ))}
       </DialogTrigger>
@@ -158,6 +163,7 @@ export function PeriodFormDialog({
               placeholder="Contoh: Desember 2026"
               required
               disabled={isPending}
+              className="h-10 rounded-xl"
             />
             {state.fieldErrors?.name && (
               <p className="text-xs text-rose-600">{state.fieldErrors.name[0]}</p>
@@ -174,6 +180,7 @@ export function PeriodFormDialog({
                 defaultValue={defaultStart}
                 required
                 disabled={isPending}
+                className="h-10 rounded-xl"
               />
               {state.fieldErrors?.startDate && (
                 <p className="text-xs text-rose-600">
@@ -191,6 +198,7 @@ export function PeriodFormDialog({
                 defaultValue={defaultEnd}
                 required
                 disabled={isPending}
+                className="h-10 rounded-xl"
               />
               {state.fieldErrors?.endDate && (
                 <p className="text-xs text-rose-600">
@@ -203,25 +211,22 @@ export function PeriodFormDialog({
           {mode === "create" && existingPeriods.length > 0 && (
             <div className="space-y-1.5">
               <Label htmlFor="copy-period-select">
-                Salin Struktur Pos Anggaran (Opsional)
+                Salin Kantong dari Periode Sebelumnya (Opsional)
               </Label>
               <Select
                 value={copyFromPeriodId}
-                onValueChange={(val) => {
-                  setCopyFromPeriodId(val);
-                  if (val !== "none") {
-                    setUseStarterBuckets(false);
-                  }
-                }}
+                onValueChange={setCopyFromPeriodId}
               >
-                <SelectTrigger id="copy-period-select">
-                  <SelectValue placeholder="Mulai kosong" />
+                <SelectTrigger id="copy-period-select" className="h-10 rounded-xl">
+                  <SelectValue placeholder="Hanya pos bawaan" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">Jangan salin (mulai kosong)</SelectItem>
+                  <SelectItem value="none">
+                    Hanya pos bawaan (Uang Makan &amp; Nabung)
+                  </SelectItem>
                   {existingPeriods.map((item) => (
                     <SelectItem key={item.id} value={item.id}>
-                      Salin pos dari {item.name}
+                      Salin semua kantong dari {item.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -235,26 +240,15 @@ export function PeriodFormDialog({
           )}
 
           {mode === "create" && copyFromPeriodId === "none" && (
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
-              <input
-                type="checkbox"
-                checked={useStarterBuckets}
-                onChange={(e) => setUseStarterBuckets(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-slate-900"
-              />
+            <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                <strong className="block text-slate-900">
-                  Siapkan Pos Tabungan (&ldquo;Nabung&rdquo;) otomatis
-                </strong>
-                Hanya membuat pos Nabung secara otomatis; daftar Pos Belanja
-                mulai kosong agar Anda tentukan sendiri.
+                Pos bawaan <strong className="text-slate-900">Uang Makan</strong>{" "}
+                (bisa diganti nama) dan{" "}
+                <strong className="text-slate-900">Nabung</strong> otomatis
+                dibuat untuk periode ini.
               </span>
-              <input
-                type="hidden"
-                name="useStarterBuckets"
-                value={useStarterBuckets ? "true" : "false"}
-              />
-            </label>
+            </div>
           )}
 
           <DialogFooter>
@@ -263,10 +257,11 @@ export function PeriodFormDialog({
               variant="outline"
               onClick={() => setOpen(false)}
               disabled={isPending}
+              className="rounded-xl"
             >
               Batal
             </Button>
-            <Button type="submit" disabled={isPending}>
+            <Button type="submit" disabled={isPending} className="rounded-xl">
               {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {mode === "create" ? "Simpan Periode" : "Simpan Perubahan"}
             </Button>

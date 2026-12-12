@@ -2,13 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Loader2, ReceiptText, Trash2 } from "lucide-react";
+import { Loader2, ReceiptText, Trash2 } from "lucide-react";
 import { deleteExpenseAction } from "@/actions/expense.actions";
 import {
   ExpenseFormDialog,
   type ExpenseBucketOption,
 } from "@/components/features/expenses/expense-form-dialog";
 import { EmptyState } from "@/components/features/shared/empty-state";
+import { BucketIcon } from "@/lib/bucket-icons";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -94,7 +95,11 @@ export function ExpenseList({
           }}
           aria-hidden="true"
         >
-          <ArrowUpRight className="h-4 w-4 stroke-[2.25px]" />
+          <BucketIcon
+            icon={expense.bucket.icon}
+            systemKey={expense.bucket.systemKey}
+            className="h-4 w-4"
+          />
         </span>
 
         <div className="min-w-0">

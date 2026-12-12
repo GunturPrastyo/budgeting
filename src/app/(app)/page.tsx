@@ -199,9 +199,8 @@ export default async function DashboardPage({
                       Belum ada Pos Belanja
                     </p>
                     <p className="text-xs leading-relaxed text-slate-500">
-                      Buat kantong belanja Anda sendiri. Beri nama{" "}
-                      <strong className="text-sky-700">Uang Makan</strong> untuk
-                      mengaktifkan jatah makan harian.
+                      Tambahkan kantong belanja sesuai kebutuhan Anda dengan
+                      ikon dan warna pilihan.
                     </p>
                   </div>
                   <BucketFormDialog

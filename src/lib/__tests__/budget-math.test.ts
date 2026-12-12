@@ -13,6 +13,7 @@ import {
 } from "../format";
 import { idrAmountSchema } from "../validations/shared";
 import { createPeriodSchema } from "../validations/period";
+import { createBucketSchema } from "../validations/bucket";
 import { registerSchema } from "../validations/auth";
 
 describe("IDR currency formatting and integer precision", () => {
@@ -270,6 +271,77 @@ describe("Period day status & safeDailySpend computation", () => {
     assert.equal(overspentSummary.remainingSpendingBalance, -200_000);
     assert.equal(overspentSummary.safeDailySpend, 0);
   });
+
+  it("uses systemKey DAILY_SPEND even when renamed, and excludes custom & SAVING buckets from daily spend", () => {
+    const start = parseDateInputToUTCNoon("2026-12-10");
+    const end = parseDateInputToUTCNoon("2027-01-10");
+    const now = new Date("2026-12-12T10:00:00Z"); // 29 days remaining
+
+    const summary = computePeriodSummary({
+      startDate: start,
+      endDate: end,
+      now,
+      incomes: [{ amount: 5_000_000 }],
+      bucketsWithExpenses: [
+        {
+          id: "daily",
+          name: "Makan & Jajan Harian",
+          type: "SPENDING",
+          systemKey: "DAILY_SPEND",
+          icon: "utensils",
+          allocatedAmount: 1_500_000,
+          color: "#2563eb",
+          expenses: [
+            { amount: 50_000, spentAt: parseDateInputToUTCNoon("2026-12-12") },
+          ],
+        },
+        {
+          id: "custom-kantor",
+          name: "Uang Makan Kantor",
+          type: "SPENDING",
+          systemKey: null,
+          icon: "coffee",
+          allocatedAmount: 600_000,
+          color: "#d97706",
+          expenses: [
+            { amount: 100_000, spentAt: parseDateInputToUTCNoon("2026-12-12") },
+          ],
+        },
+        {
+          id: "saving",
+          name: "Nabung",
+          type: "SAVING",
+          systemKey: "SAVING",
+          icon: "piggy-bank",
+          allocatedAmount: 2_000_000,
+          color: "#16a34a",
+          expenses: [],
+        },
+      ],
+    });
+
+    const dailyBucket = summary.buckets.find((b) => b.id === "daily")!;
+    const customBucket = summary.buckets.find((b) => b.id === "custom-kantor")!;
+    const savingBucket = summary.buckets.find((b) => b.id === "saving")!;
+
+    assert.equal(isDailyFoodBucket(dailyBucket), true);
+    assert.equal(isDailyFoodBucket(customBucket), false);
+    assert.equal(isDailyFoodBucket(savingBucket), false);
+
+    assert.equal(dailyBucket.isSystem, true);
+    assert.equal(dailyBucket.icon, "utensils");
+    assert.equal(customBucket.isSystem, false);
+    assert.equal(customBucket.icon, "coffee");
+    assert.equal(savingBucket.isSystem, true);
+    assert.equal(savingBucket.icon, "piggy-bank");
+
+    assert.equal(summary.hasDailyFoodBucket, true);
+    assert.equal(summary.dailyFoodBucketName, "Makan & Jajan Harian");
+    assert.equal(summary.dailyFoodRemainingBalance, 1_450_000);
+    assert.equal(summary.spentToday, 50_000);
+    // 1_450_000 / 29 = 50_000
+    assert.equal(summary.safeDailySpend, 50_000);
+  });
 });
 
 describe("Zod validation schemas", () => {
@@ -318,5 +390,40 @@ describe("Zod validation schemas", () => {
       confirmPassword: "password123",
     });
     assert.equal(ok.success, true);
+  });
+
+  it("validates custom bucket creation with icon and without type", () => {
+    const valid = createBucketSchema.safeParse({
+      periodId: "period_123",
+      name: "Transportasi",
+      allocatedAmount: "500.000",
+      color: "#0891b2",
+      icon: "car",
+    });
+    assert.equal(valid.success, true);
+    if (valid.success) {
+      assert.equal(valid.data.icon, "car");
+      assert.equal(valid.data.allocatedAmount, 500_000);
+    }
+
+    const defaultIcon = createBucketSchema.safeParse({
+      periodId: "period_123",
+      name: "Belanja Bulanan",
+      allocatedAmount: "750.000",
+      color: "#2563eb",
+    });
+    assert.equal(defaultIcon.success, true);
+    if (defaultIcon.success) {
+      assert.equal(defaultIcon.data.icon, "wallet");
+    }
+
+    const invalidIcon = createBucketSchema.safeParse({
+      periodId: "period_123",
+      name: "Transportasi",
+      allocatedAmount: "500.000",
+      color: "#0891b2",
+      icon: "rocket-invalid",
+    });
+    assert.equal(invalidIcon.success, false);
   });
 });

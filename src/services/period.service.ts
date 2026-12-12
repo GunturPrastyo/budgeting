@@ -15,6 +15,13 @@ export class ServiceNotFoundError extends Error {
   }
 }
 
+export class ServiceValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ServiceValidationError";
+  }
+}
+
 export type PeriodBrief = {
   id: string;
   name: string;
@@ -40,6 +47,8 @@ export type RecentExpenseItem = {
     name: string;
     color: string;
     type: BucketType;
+    icon: string;
+    systemKey: string | null;
   };
 };
 
@@ -66,6 +75,15 @@ export type PeriodDashboardData = {
     spentAtIso: string;
   }>;
 };
+
+function bucketSortRank(bucket: {
+  type: BucketType;
+  systemKey: string | null;
+}): number {
+  if (bucket.systemKey === "DAILY_SPEND") return 0;
+  if (bucket.type === "SPENDING") return 1;
+  return 2;
+}
 
 export async function listUserPeriodsBrief(
   userId: string
@@ -107,7 +125,10 @@ export async function listPeriodsWithBucketOptions(userId: string): Promise<{
           id: true,
           name: true,
           color: true,
+          type: true,
+          systemKey: true,
           allocatedAmount: true,
+          createdAt: true,
           expenses: {
             select: { amount: true },
           },
@@ -143,7 +164,13 @@ export async function listPeriodsWithBucketOptions(userId: string): Promise<{
   > = {};
 
   for (const row of rows) {
-    bucketsByPeriod[row.id] = row.buckets.map((bucket) => {
+    const sorted = [...row.buckets].sort((a, b) => {
+      const rankDiff = bucketSortRank(a) - bucketSortRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      return a.createdAt.getTime() - b.createdAt.getTime();
+    });
+
+    bucketsByPeriod[row.id] = sorted.map((bucket) => {
       const spent = bucket.expenses.reduce((sum, item) => sum + item.amount, 0);
       return {
         id: bucket.id,
@@ -293,15 +320,21 @@ export async function getPeriodDashboardData(
     };
   }
 
+  const sortedBuckets = [...period.buckets].sort((a, b) => {
+    const rankDiff = bucketSortRank(a) - bucketSortRank(b);
+    if (rankDiff !== 0) return rankDiff;
+    return a.createdAt.getTime() - b.createdAt.getTime();
+  });
+
   const summary = computePeriodSummary({
     startDate: period.startDate,
     endDate: period.endDate,
     incomes: period.incomes,
-    bucketsWithExpenses: period.buckets,
+    bucketsWithExpenses: sortedBuckets,
     now,
   });
 
-  const recentExpenses: RecentExpenseItem[] = period.buckets
+  const recentExpenses: RecentExpenseItem[] = sortedBuckets
     .flatMap((bucket) =>
       bucket.expenses.map((expense) => ({
         id: expense.id,
@@ -315,6 +348,8 @@ export async function getPeriodDashboardData(
           name: bucket.name,
           color: bucket.color,
           type: bucket.type,
+          icon: bucket.icon,
+          systemKey: bucket.systemKey,
         },
       }))
     )
@@ -333,7 +368,7 @@ export async function getPeriodDashboardData(
       bucket: item.bucket,
     }));
 
-  const dailyFoodExpenses = period.buckets
+  const dailyFoodExpenses = sortedBuckets
     .filter((bucket) => isDailyFoodBucket(bucket))
     .flatMap((bucket) =>
       bucket.expenses.map((expense) => ({
@@ -364,33 +399,49 @@ export async function getPeriodDashboardData(
   };
 }
 
-function buildStarterBuckets(initialIncomeAmount?: number): Array<{
+type DefaultBucketCreateInput = {
   name: string;
   type: BucketType;
+  systemKey: string | null;
+  icon: string;
   allocatedAmount: number;
   color: string;
-}> {
-  if (initialIncomeAmount && initialIncomeAmount >= 10_000) {
-    const nabung = Math.max(
-      1_000,
-      Math.round((initialIncomeAmount * 0.25) / 1_000) * 1_000
-    );
+};
 
-    return [
-      {
-        name: "Nabung",
-        type: "SAVING",
-        allocatedAmount: Math.min(initialIncomeAmount, nabung),
-        color: "#16a34a",
-      },
-    ];
-  }
+function buildDefaultSystemBuckets(
+  initialIncomeAmount?: number
+): DefaultBucketCreateInput[] {
+  const hasIncome = Boolean(initialIncomeAmount && initialIncomeAmount >= 20_000);
+  const round1k = (n: number) => Math.max(1_000, Math.round(n / 1_000) * 1_000);
+
+  const makanAmount =
+    hasIncome && initialIncomeAmount
+      ? Math.min(initialIncomeAmount, round1k(initialIncomeAmount * 0.3))
+      : 1_500_000;
+
+  const nabungAmount =
+    hasIncome && initialIncomeAmount
+      ? Math.min(
+          Math.max(1_000, initialIncomeAmount - makanAmount),
+          round1k(initialIncomeAmount * 0.25)
+        )
+      : 1_000_000;
 
   return [
     {
+      name: "Uang Makan",
+      type: "SPENDING",
+      systemKey: "DAILY_SPEND",
+      icon: "utensils",
+      allocatedAmount: makanAmount,
+      color: "#2563eb",
+    },
+    {
       name: "Nabung",
       type: "SAVING",
-      allocatedAmount: 1_000_000,
+      systemKey: "SAVING",
+      icon: "piggy-bank",
+      allocatedAmount: nabungAmount,
       color: "#16a34a",
     },
   ];
@@ -412,12 +463,8 @@ export async function createPeriod(
   const endDate = parseDateInputToUTCNoon(input.endDate);
 
   return prisma.$transaction(async (tx) => {
-    let bucketsToCreate: Array<{
-      name: string;
-      type: BucketType;
-      allocatedAmount: number;
-      color: string;
-    }> = [];
+    const defaults = buildDefaultSystemBuckets(input.initialIncomeAmount);
+    let bucketsToCreate: DefaultBucketCreateInput[] = defaults;
 
     if (input.copyFromPeriodId) {
       const sourcePeriod = await tx.period.findFirst({
@@ -427,6 +474,8 @@ export async function createPeriod(
             select: {
               name: true,
               type: true,
+              systemKey: true,
+              icon: true,
               allocatedAmount: true,
               color: true,
             },
@@ -439,9 +488,25 @@ export async function createPeriod(
         throw new ServiceNotFoundError("Periode sumber tidak ditemukan.");
       }
 
-      bucketsToCreate = sourcePeriod.buckets;
-    } else if (input.useStarterBuckets) {
-      bucketsToCreate = buildStarterBuckets(input.initialIncomeAmount);
+      const copied: DefaultBucketCreateInput[] = sourcePeriod.buckets.map(
+        (b) => ({
+          name: b.name,
+          type: b.type,
+          systemKey: b.systemKey,
+          icon: b.icon,
+          allocatedAmount: b.allocatedAmount,
+          color: b.color,
+        })
+      );
+
+      if (!copied.some((b) => b.systemKey === "DAILY_SPEND")) {
+        copied.unshift(defaults[0]);
+      }
+      if (!copied.some((b) => b.systemKey === "SAVING")) {
+        copied.push(defaults[1]);
+      }
+
+      bucketsToCreate = copied;
     }
 
     const period = await tx.period.create({
@@ -459,12 +524,9 @@ export async function createPeriod(
               },
             }
           : undefined,
-        buckets:
-          bucketsToCreate.length > 0
-            ? {
-                create: bucketsToCreate,
-              }
-            : undefined,
+        buckets: {
+          create: bucketsToCreate,
+        },
       },
     });
 

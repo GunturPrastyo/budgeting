@@ -6,7 +6,10 @@ import {
   type BucketMetrics,
   type PeriodDayStatus,
 } from "@/lib/budget-math";
-import { ServiceNotFoundError } from "@/services/period.service";
+import {
+  ServiceNotFoundError,
+  ServiceValidationError,
+} from "@/services/period.service";
 
 export type BucketDetailData = {
   bucket: BucketMetrics;
@@ -37,6 +40,8 @@ export type BucketDetailData = {
       name: string;
       color: string;
       type: BucketType;
+      icon: string;
+      systemKey: string | null;
     };
   }>;
 };
@@ -82,6 +87,8 @@ export async function getBucketDetail(
       id: bucket.id,
       name: bucket.name,
       type: bucket.type,
+      systemKey: bucket.systemKey,
+      icon: bucket.icon,
       allocatedAmount: bucket.allocatedAmount,
       color: bucket.color,
     },
@@ -132,6 +139,8 @@ export async function getBucketDetail(
         name: bucket.name,
         color: bucket.color,
         type: bucket.type,
+        icon: bucket.icon,
+        systemKey: bucket.systemKey,
       },
     })),
   };
@@ -142,9 +151,9 @@ export async function createBucket(
   input: {
     periodId: string;
     name: string;
-    type: BucketType;
     allocatedAmount: number;
     color: string;
+    icon: string;
   }
 ) {
   const period = await prisma.period.findFirst({
@@ -160,7 +169,9 @@ export async function createBucket(
     data: {
       periodId: period.id,
       name: input.name.trim(),
-      type: input.type,
+      type: "SPENDING",
+      systemKey: null,
+      icon: input.icon || "wallet",
       allocatedAmount: input.allocatedAmount,
       color: input.color,
     },
@@ -172,9 +183,9 @@ export async function updateBucket(
   bucketId: string,
   input: {
     name: string;
-    type: BucketType;
     allocatedAmount: number;
     color: string;
+    icon: string;
   }
 ) {
   const existing = await prisma.bucket.findFirst({
@@ -182,20 +193,36 @@ export async function updateBucket(
       id: bucketId,
       period: { userId },
     },
-    select: { id: true, periodId: true },
+    select: {
+      id: true,
+      periodId: true,
+      name: true,
+      systemKey: true,
+      icon: true,
+    },
   });
 
   if (!existing) {
     throw new ServiceNotFoundError("Pos anggaran tidak ditemukan.");
   }
 
+  // System buckets keep their fixed systematics; DAILY_SPEND ("Uang Makan") can be renamed.
+  const nextName =
+    existing.systemKey === "SAVING" ? "Nabung" : input.name.trim();
+  const nextIcon =
+    existing.systemKey === "DAILY_SPEND"
+      ? "utensils"
+      : existing.systemKey === "SAVING"
+        ? "piggy-bank"
+        : input.icon || existing.icon || "wallet";
+
   return prisma.bucket.update({
     where: { id: existing.id },
     data: {
-      name: input.name.trim(),
-      type: input.type,
+      name: nextName,
       allocatedAmount: input.allocatedAmount,
       color: input.color,
+      icon: nextIcon,
     },
   });
 }
@@ -206,11 +233,17 @@ export async function deleteBucket(userId: string, bucketId: string) {
       id: bucketId,
       period: { userId },
     },
-    select: { id: true, periodId: true },
+    select: { id: true, periodId: true, systemKey: true },
   });
 
   if (!existing) {
     throw new ServiceNotFoundError("Pos anggaran tidak ditemukan.");
+  }
+
+  if (existing.systemKey !== null) {
+    throw new ServiceValidationError(
+      "Pos bawaan (Uang Makan dan Nabung) bersifat tetap dan tidak dapat dihapus."
+    );
   }
 
   await prisma.bucket.delete({

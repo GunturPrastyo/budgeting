@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, ShieldCheck, Sparkles } from "lucide-react";
 import { createPeriodAction } from "@/actions/period.actions";
 import { CurrencyInput } from "@/components/features/shared/currency-input";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,6 @@ const initialState: ActionState<{ periodId: string }> = { success: false };
 export function OnboardingCard() {
   const router = useRouter();
   const defaults = React.useMemo(() => getDefaultMonthPeriod(), []);
-  const [useStarterBuckets, setUseStarterBuckets] = React.useState(true);
   const [state, formAction, isPending] = React.useActionState(
     createPeriodAction,
     initialState
@@ -46,9 +45,9 @@ export function OnboardingCard() {
           Mulai Periode Anggaran Pertama Anda
         </CardTitle>
         <CardDescription className="text-sm leading-relaxed text-slate-500">
-          Atur pemasukan bulanan, tentukan sendiri kantong belanja sesuai
-          kebutuhan Anda, sisihkan tabungan di Pos Nabung, lalu pantau jatah
-          makan harian secara real-time.
+          Atur pemasukan bulanan Anda. Pos bawaan Uang Makan (jatah harian) dan
+          Nabung disiapkan otomatis, lalu tambahkan pos lainnya sesuai kebutuhan
+          Anda.
         </CardDescription>
       </CardHeader>
 
@@ -69,6 +68,7 @@ export function OnboardingCard() {
               placeholder="Contoh: Desember 2026"
               required
               disabled={isPending}
+              className="h-10 rounded-xl"
             />
             {state.fieldErrors?.name && (
               <p className="text-xs text-rose-600">{state.fieldErrors.name[0]}</p>
@@ -85,6 +85,7 @@ export function OnboardingCard() {
                 defaultValue={defaults.startDate}
                 required
                 disabled={isPending}
+                className="h-10 rounded-xl"
               />
             </div>
 
@@ -97,6 +98,7 @@ export function OnboardingCard() {
                 defaultValue={defaults.endDate}
                 required
                 disabled={isPending}
+                className="h-10 rounded-xl"
               />
             </div>
           </div>
@@ -123,34 +125,29 @@ export function OnboardingCard() {
             )}
           </div>
 
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
-            <input
-              type="checkbox"
-              checked={useStarterBuckets}
-              onChange={(e) => setUseStarterBuckets(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-slate-900"
-            />
+          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <span>
               <strong className="block text-slate-900">
-                Siapkan Pos Tabungan (&ldquo;Nabung&rdquo;) otomatis
+                Pos bawaan otomatis disiapkan
               </strong>
-              Otomatis sisihkan pos Nabung (25% dari pemasukan awal, bisa diubah
-              kapan saja). Pos Belanja mulai kosong agar Anda tentukan sendiri.
+              <strong>Uang Makan</strong> (jatah harian, bisa diganti nama) dan{" "}
+              <strong>Nabung</strong> (tabungan) otomatis tersedia. Pos belanja
+              lainnya bebas Anda tambahkan sendiri dengan pilihan ikon.
             </span>
-            <input
-              type="hidden"
-              name="useStarterBuckets"
-              value={useStarterBuckets ? "true" : "false"}
-            />
-          </label>
+          </div>
 
-          <Button type="submit" className="w-full gap-2" disabled={isPending}>
+          <Button
+            type="submit"
+            className="h-11 w-full gap-2 rounded-xl font-semibold"
+            disabled={isPending}
+          >
             {isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <ArrowRight className="h-4 w-4" />
             )}
-            <span>Buat Periode & Mulai</span>
+            <span>Buat Periode &amp; Mulai</span>
           </Button>
         </form>
       </CardContent>

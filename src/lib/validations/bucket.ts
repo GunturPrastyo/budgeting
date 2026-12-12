@@ -12,18 +12,37 @@ export const BUCKET_COLOR_PRESETS = [
   { label: "Abu", value: "#52525b" },
 ] as const;
 
+export const ALLOWED_BUCKET_ICONS = [
+  "wallet",
+  "house",
+  "shopping-bag",
+  "car",
+  "zap",
+  "wifi",
+  "coffee",
+  "credit-card",
+  "heart-pulse",
+  "graduation-cap",
+  "gift",
+  "gamepad-2",
+  "utensils",
+  "piggy-bank",
+] as const;
+
+export type BucketIconKey = (typeof ALLOWED_BUCKET_ICONS)[number];
+
 const bucketFields = {
   name: z
     .string()
     .trim()
     .min(2, "Nama pos minimal 2 karakter")
     .max(60, "Nama pos maksimal 60 karakter"),
-  type: z.enum(["SPENDING", "SAVING"]),
   allocatedAmount: idrAmountSchema,
   color: z
     .string()
     .trim()
     .regex(/^#[0-9a-fA-F]{6}$/, "Kode warna tidak valid"),
+  icon: z.enum(ALLOWED_BUCKET_ICONS).optional().default("wallet"),
 };
 
 export const createBucketSchema = z.object({

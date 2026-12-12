@@ -98,12 +98,15 @@ model Bucket {
   period          Period     @relation(fields: [periodId], references: [id], onDelete: Cascade)
   name            String
   type            BucketType @default(SPENDING)
+  systemKey       String?
+  icon            String     @default("wallet")
   allocatedAmount Int
   color           String     @default("#3b82f6")
   expenses        Expense[]
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
 
+  @@unique([periodId, systemKey])
   @@index([periodId])
 }
 

@@ -14,6 +14,8 @@ export type ExpenseListItem = {
     name: string;
     color: string;
     type: BucketType;
+    icon: string;
+    systemKey: string | null;
   };
 };
 
@@ -59,6 +61,8 @@ export async function listPeriodExpenses(
           name: true,
           color: true,
           type: true,
+          icon: true,
+          systemKey: true,
         },
       },
     },

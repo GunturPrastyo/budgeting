@@ -13,6 +13,8 @@ export type BucketInput = {
   id: string;
   name: string;
   type: BucketTypeValue;
+  systemKey?: string | null;
+  icon?: string;
   allocatedAmount: number;
   color: string;
 };
@@ -22,8 +24,16 @@ export type ExpenseAmountInput = {
   spentAt?: Date;
 };
 
-export type BucketMetrics = BucketInput & {
+export type BucketMetrics = {
+  id: string;
+  name: string;
+  type: BucketTypeValue;
+  systemKey: string | null;
+  icon: string;
+  allocatedAmount: number;
+  color: string;
   isDailyFood: boolean;
+  isSystem: boolean;
   spentAmount: number;
   remainingBalance: number;
   usagePercent: number;
@@ -61,7 +71,12 @@ const MS_PER_DAY = 86_400_000;
 export function isDailyFoodBucket(bucket: {
   name: string;
   type: BucketTypeValue;
+  systemKey?: string | null;
 }): boolean {
+  if (bucket.systemKey !== undefined) {
+    return bucket.systemKey === "DAILY_SPEND";
+  }
+
   if (bucket.type !== "SPENDING") return false;
   const normalized = bucket.name.trim().toLowerCase().replace(/\s+/g, " ");
   return (
@@ -130,7 +145,16 @@ export function computeBucketMetrics(
   expenses: ExpenseAmountInput[],
   remainingDays: number
 ): BucketMetrics {
+  const systemKey = bucket.systemKey ?? null;
+  const icon =
+    bucket.icon ??
+    (systemKey === "DAILY_SPEND"
+      ? "utensils"
+      : systemKey === "SAVING"
+        ? "piggy-bank"
+        : "wallet");
   const isDailyFood = isDailyFoodBucket(bucket);
+  const isSystem = systemKey !== null;
   const spentAmount = expenses.reduce((sum, item) => sum + item.amount, 0);
   const remainingBalance = bucket.allocatedAmount - spentAmount;
   const usagePercent =
@@ -146,8 +170,15 @@ export function computeBucketMetrics(
       : 0;
 
   return {
-    ...bucket,
+    id: bucket.id,
+    name: bucket.name,
+    type: bucket.type,
+    systemKey,
+    icon,
+    allocatedAmount: bucket.allocatedAmount,
+    color: bucket.color,
     isDailyFood,
+    isSystem,
     spentAmount,
     remainingBalance,
     usagePercent,
@@ -196,6 +227,8 @@ export function computePeriodSummary(params: {
         id: bucket.id,
         name: bucket.name,
         type: bucket.type,
+        systemKey: bucket.systemKey,
+        icon: bucket.icon,
         allocatedAmount: bucket.allocatedAmount,
         color: bucket.color,
       },

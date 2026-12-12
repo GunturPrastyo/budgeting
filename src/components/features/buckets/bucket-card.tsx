@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, PiggyBank, Utensils, Wallet } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useRealtimeNow } from "@/components/features/shared/use-realtime-now";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { BucketIcon } from "@/lib/bucket-icons";
 import {
   computePeriodDayStatus,
   type BucketMetrics,
@@ -60,13 +61,6 @@ export function BucketCard({
         ? "text-emerald-700"
         : "text-slate-950";
 
-  const PocketIcon =
-    bucket.type === "SAVING"
-      ? PiggyBank
-      : bucket.isDailyFood
-        ? Utensils
-        : Wallet;
-
   return (
     <Link href={`/buckets/${bucket.id}`} className="group block">
       <Card className="transition-all duration-150 group-hover:border-slate-300 group-hover:shadow-md">
@@ -81,7 +75,11 @@ export function BucketCard({
                 }}
                 aria-hidden="true"
               >
-                <PocketIcon className="h-5 w-5" />
+                <BucketIcon
+                  icon={bucket.icon}
+                  systemKey={bucket.systemKey}
+                  className="h-5 w-5"
+                />
               </span>
 
               <div className="min-w-0 space-y-1">

@@ -19,7 +19,10 @@ import {
   deleteBucket,
   updateBucket,
 } from "@/services/bucket.service";
-import { ServiceNotFoundError } from "@/services/period.service";
+import {
+  ServiceNotFoundError,
+  ServiceValidationError,
+} from "@/services/period.service";
 
 function revalidateBucketRoutes(bucketId?: string) {
   revalidatePath("/");
@@ -48,9 +51,9 @@ export async function createBucketAction(
   const parsed = createBucketSchema.safeParse({
     periodId: String(formData.get("periodId") ?? ""),
     name: String(formData.get("name") ?? ""),
-    type: String(formData.get("type") ?? "SPENDING"),
     allocatedAmount: String(formData.get("allocatedAmount") ?? ""),
     color: String(formData.get("color") ?? "#2563eb"),
+    icon: String(formData.get("icon") ?? "wallet"),
   });
 
   if (!parsed.success) {
@@ -69,7 +72,10 @@ export async function createBucketAction(
       message: `Pos "${bucket.name}" berhasil ditambahkan.`,
     };
   } catch (error) {
-    if (error instanceof ServiceNotFoundError) {
+    if (
+      error instanceof ServiceNotFoundError ||
+      error instanceof ServiceValidationError
+    ) {
       return { success: false, message: error.message };
     }
     if (isDatabaseConfigError(error)) {
@@ -99,9 +105,9 @@ export async function updateBucketAction(
   const parsed = updateBucketSchema.safeParse({
     bucketId: String(formData.get("bucketId") ?? ""),
     name: String(formData.get("name") ?? ""),
-    type: String(formData.get("type") ?? "SPENDING"),
     allocatedAmount: String(formData.get("allocatedAmount") ?? ""),
     color: String(formData.get("color") ?? "#2563eb"),
+    icon: String(formData.get("icon") ?? "wallet"),
   });
 
   if (!parsed.success) {
@@ -115,9 +121,9 @@ export async function updateBucketAction(
   try {
     await updateBucket(userId, parsed.data.bucketId, {
       name: parsed.data.name,
-      type: parsed.data.type,
       allocatedAmount: parsed.data.allocatedAmount,
       color: parsed.data.color,
+      icon: parsed.data.icon,
     });
 
     revalidateBucketRoutes(parsed.data.bucketId);
@@ -126,7 +132,10 @@ export async function updateBucketAction(
       message: "Pos anggaran berhasil diperbarui.",
     };
   } catch (error) {
-    if (error instanceof ServiceNotFoundError) {
+    if (
+      error instanceof ServiceNotFoundError ||
+      error instanceof ServiceValidationError
+    ) {
       return { success: false, message: error.message };
     }
     if (isDatabaseConfigError(error)) {
@@ -165,7 +174,10 @@ export async function deleteBucketAction(
       data: { periodId: result.periodId },
     };
   } catch (error) {
-    if (error instanceof ServiceNotFoundError) {
+    if (
+      error instanceof ServiceNotFoundError ||
+      error instanceof ServiceValidationError
+    ) {
       return { success: false, message: error.message };
     }
     if (isDatabaseConfigError(error)) {
