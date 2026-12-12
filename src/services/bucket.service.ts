@@ -9,6 +9,7 @@ import {
 import {
   ServiceNotFoundError,
   ServiceValidationError,
+  getCarryOverChain,
 } from "@/services/period.service";
 
 export type BucketDetailData = {
@@ -82,6 +83,11 @@ export async function getBucketDetail(
     bucket.period.endDate
   );
 
+  const carryChain = await getCarryOverChain(userId);
+  const carryIn = carryChain[bucket.period.id] ?? null;
+  const carryFor = (b: { systemKey: string | null }) =>
+    b.systemKey === "SAVING" ? (carryIn?.savingAmount ?? 0) : 0;
+
   const metrics = computeBucketMetrics(
     {
       id: bucket.id,
@@ -90,18 +96,18 @@ export async function getBucketDetail(
       systemKey: bucket.systemKey,
       icon: bucket.icon,
       allocatedAmount: bucket.allocatedAmount,
+      carryInAmount: carryFor(bucket),
       color: bucket.color,
     },
     bucket.expenses,
     dayStatus.remainingDays
   );
 
-  const totalIncome = bucket.period.incomes.reduce(
-    (sum, item) => sum + item.amount,
-    0
-  );
+  const totalIncome =
+    bucket.period.incomes.reduce((sum, item) => sum + item.amount, 0) +
+    (carryIn?.total ?? 0);
   const totalAllocated = bucket.period.buckets.reduce(
-    (sum, item) => sum + item.allocatedAmount,
+    (sum, item) => sum + item.allocatedAmount + carryFor(item),
     0
   );
 
@@ -113,7 +119,7 @@ export async function getBucketDetail(
       type: b.type,
       color: b.color,
       allocatedAmount: b.allocatedAmount,
-      remainingBalance: b.allocatedAmount - spent,
+      remainingBalance: b.allocatedAmount + carryFor(b) - spent,
     };
   });
 

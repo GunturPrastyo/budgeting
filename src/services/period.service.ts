@@ -1,9 +1,11 @@
 import type { BucketType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
+  computeCarryOverChain,
   computePeriodDayStatus,
   computePeriodSummary,
   isDailyFoodBucket,
+  type CarryOver,
   type PeriodSummary,
 } from "@/lib/budget-math";
 import { parseDateInputToUTCNoon } from "@/lib/format";
@@ -76,6 +78,33 @@ export type PeriodDashboardData = {
   }>;
 };
 
+export async function getCarryOverChain(
+  userId: string
+): Promise<Record<string, CarryOver | null>> {
+  const rows = await prisma.period.findMany({
+    where: { userId },
+    select: {
+      id: true,
+      name: true,
+      startDate: true,
+      endDate: true,
+      incomes: { select: { amount: true } },
+      buckets: {
+        select: {
+          id: true,
+          name: true,
+          type: true,
+          systemKey: true,
+          allocatedAmount: true,
+          expenses: { select: { amount: true } },
+        },
+      },
+    },
+  });
+
+  return computeCarryOverChain(rows);
+}
+
 function bucketSortRank(bucket: {
   type: BucketType;
   systemKey: string | null;
@@ -113,6 +142,7 @@ export async function listPeriodsWithBucketOptions(userId: string): Promise<{
     }>
   >;
 }> {
+  const carryChain = await getCarryOverChain(userId);
   const rows = await prisma.period.findMany({
     where: { userId },
     select: {
@@ -172,11 +202,15 @@ export async function listPeriodsWithBucketOptions(userId: string): Promise<{
 
     bucketsByPeriod[row.id] = sorted.map((bucket) => {
       const spent = bucket.expenses.reduce((sum, item) => sum + item.amount, 0);
+      const carry =
+        bucket.systemKey === "SAVING"
+          ? (carryChain[row.id]?.savingAmount ?? 0)
+          : 0;
       return {
         id: bucket.id,
         name: bucket.name,
         color: bucket.color,
-        remainingBalance: bucket.allocatedAmount - spent,
+        remainingBalance: bucket.allocatedAmount + carry - spent,
       };
     });
   }
@@ -191,6 +225,7 @@ export async function listPeriodsWithBucketOptions(userId: string): Promise<{
 export async function listUserPeriods(
   userId: string
 ): Promise<PeriodListItem[]> {
+  const carryChain = await getCarryOverChain(userId);
   const periods = await prisma.period.findMany({
     where: { userId },
     include: {
@@ -218,6 +253,7 @@ export async function listUserPeriods(
       incomes: period.incomes,
       bucketsWithExpenses: period.buckets,
       now,
+      carryIn: carryChain[period.id] ?? null,
     });
 
     const expenseCount = period.buckets.reduce(
@@ -326,12 +362,14 @@ export async function getPeriodDashboardData(
     return a.createdAt.getTime() - b.createdAt.getTime();
   });
 
+  const carryChain = await getCarryOverChain(userId);
   const summary = computePeriodSummary({
     startDate: period.startDate,
     endDate: period.endDate,
     incomes: period.incomes,
     bucketsWithExpenses: sortedBuckets,
     now,
+    carryIn: carryChain[period.id] ?? null,
   });
 
   const recentExpenses: RecentExpenseItem[] = sortedBuckets

@@ -42,6 +42,7 @@ type DailyFoodHeroCardProps = {
   totalSpendingAllocated: number;
   remainingSavingBalance: number;
   totalSavingAllocated: number;
+  savingCarryIn: number;
 };
 
 export function DailyFoodHeroCard({
@@ -55,6 +56,7 @@ export function DailyFoodHeroCard({
   totalSpendingAllocated,
   remainingSavingBalance,
   totalSavingAllocated,
+  savingCarryIn,
 }: DailyFoodHeroCardProps) {
   const liveNow = useRealtimeNow();
   const [hideAmounts, setHideAmounts] = React.useState(false);
@@ -241,7 +243,7 @@ export function DailyFoodHeroCard({
         <div className="rounded-2xl border border-white/8 bg-white/[0.05] p-3">
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
             <Wallet className="h-3.5 w-3.5 text-slate-300" />
-            <span>Sisa Pos Belanja</span>
+            <span>Sisa Pos Lainnya</span>
           </div>
           <p
             className={`mt-1 text-[15px] font-bold tracking-tight tabular-nums ${
@@ -265,6 +267,12 @@ export function DailyFoodHeroCard({
           </p>
           <p className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
             Alokasi {displayMoney(totalSavingAllocated)}
+            {savingCarryIn > 0 && (
+              <>
+                <span className="mx-1 text-slate-600">|</span>
+                Bawaan {displayMoney(savingCarryIn)}
+              </>
+            )}
           </p>
         </div>
       </div>

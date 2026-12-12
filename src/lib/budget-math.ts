@@ -16,7 +16,37 @@ export type BucketInput = {
   systemKey?: string | null;
   icon?: string;
   allocatedAmount: number;
+  carryInAmount?: number;
   color: string;
+};
+
+export type CarryOverItem = {
+  key:
+    | "UNALLOCATED"
+    | "SPENDING_LEFTOVER"
+    | "DAILY_TO_SAVING"
+    | "SAVING_BALANCE";
+  label: string;
+  amount: number;
+  destination: "READY_FUNDS" | "SAVING";
+  note: string;
+};
+
+/**
+ * Automatic carry-over from the immediately preceding period.
+ * Always derived dynamically (never stored) so editing old expenses never drifts.
+ */
+export type CarryOver = {
+  fromPeriodId: string;
+  fromPeriodName: string;
+  /** false while the previous period has not ended yet (amount is provisional) */
+  isFinal: boolean;
+  /** Unallocated income + leftover custom spending buckets -> Dana siap dialokasikan */
+  readyFundsAmount: number;
+  /** Leftover Uang Makan + previous Nabung balance -> Nabung */
+  savingAmount: number;
+  total: number;
+  items: CarryOverItem[];
 };
 
 export type ExpenseAmountInput = {
@@ -31,6 +61,8 @@ export type BucketMetrics = {
   systemKey: string | null;
   icon: string;
   allocatedAmount: number;
+  carryInAmount: number;
+  totalFunds: number;
   color: string;
   isDailyFood: boolean;
   isSystem: boolean;
@@ -44,6 +76,11 @@ export type BucketMetrics = {
 
 export type PeriodSummary = {
   dayStatus: PeriodDayStatus;
+  carryIn: CarryOver | null;
+  carryInTotal: number;
+  totalAvailable: number;
+  otherSpendingAllocated: number;
+  otherSpendingRemaining: number;
   totalIncome: number;
   totalAllocated: number;
   unallocatedIncome: number;
@@ -156,10 +193,12 @@ export function computeBucketMetrics(
   const isDailyFood = isDailyFoodBucket(bucket);
   const isSystem = systemKey !== null;
   const spentAmount = expenses.reduce((sum, item) => sum + item.amount, 0);
-  const remainingBalance = bucket.allocatedAmount - spentAmount;
+  const carryInAmount = bucket.carryInAmount ?? 0;
+  const totalFunds = bucket.allocatedAmount + carryInAmount;
+  const remainingBalance = totalFunds - spentAmount;
   const usagePercent =
-    bucket.allocatedAmount > 0
-      ? Math.round((spentAmount / bucket.allocatedAmount) * 100)
+    totalFunds > 0
+      ? Math.round((spentAmount / totalFunds) * 100)
       : spentAmount > 0
         ? 100
         : 0;
@@ -176,6 +215,8 @@ export function computeBucketMetrics(
     systemKey,
     icon,
     allocatedAmount: bucket.allocatedAmount,
+    carryInAmount,
+    totalFunds,
     color: bucket.color,
     isDailyFood,
     isSystem,
@@ -198,6 +239,7 @@ export function computePeriodSummary(params: {
     }
   >;
   now?: Date;
+  carryIn?: CarryOver | null;
 }): PeriodSummary {
   const now = params.now ?? new Date();
   const dayStatus = computePeriodDayStatus(
@@ -207,7 +249,11 @@ export function computePeriodSummary(params: {
   );
   const todayKey = getJakartaDateKey(now);
 
+  const carryIn = params.carryIn ?? null;
+  const carryInTotal = carryIn?.total ?? 0;
   const totalIncome = params.incomes.reduce((sum, inc) => sum + inc.amount, 0);
+  let otherSpendingAllocated = 0;
+  let otherSpendingSpent = 0;
   let totalAllocated = 0;
   let totalSpendingAllocated = 0;
   let totalSavingAllocated = 0;
@@ -230,17 +276,23 @@ export function computePeriodSummary(params: {
         systemKey: bucket.systemKey,
         icon: bucket.icon,
         allocatedAmount: bucket.allocatedAmount,
+        carryInAmount: bucket.systemKey === "SAVING" ? (carryIn?.savingAmount ?? 0) : 0,
         color: bucket.color,
       },
       bucket.expenses,
       dayStatus.remainingDays
     );
 
-    totalAllocated += bucket.allocatedAmount;
+    totalAllocated += metrics.totalFunds;
 
     if (bucket.type === "SPENDING") {
-      totalSpendingAllocated += bucket.allocatedAmount;
+      totalSpendingAllocated += metrics.totalFunds;
       totalSpentSpending += metrics.spentAmount;
+
+      if (!metrics.isDailyFood) {
+        otherSpendingAllocated += metrics.totalFunds;
+        otherSpendingSpent += metrics.spentAmount;
+      }
 
       if (metrics.isDailyFood) {
         hasDailyFoodBucket = true;
@@ -248,7 +300,7 @@ export function computePeriodSummary(params: {
           dailyFoodBucketId = bucket.id;
           dailyFoodBucketName = bucket.name;
         }
-        dailyFoodAllocated += bucket.allocatedAmount;
+        dailyFoodAllocated += metrics.totalFunds;
         dailyFoodSpent += metrics.spentAmount;
 
         for (const expense of bucket.expenses) {
@@ -258,7 +310,7 @@ export function computePeriodSummary(params: {
         }
       }
     } else {
-      totalSavingAllocated += bucket.allocatedAmount;
+      totalSavingAllocated += metrics.totalFunds;
       totalSpentSaving += metrics.spentAmount;
     }
 
@@ -266,7 +318,8 @@ export function computePeriodSummary(params: {
   });
 
   const totalSpentAll = totalSpentSpending + totalSpentSaving;
-  const unallocatedIncome = totalIncome - totalAllocated;
+  const totalAvailable = totalIncome + carryInTotal;
+  const unallocatedIncome = totalAvailable - totalAllocated;
   const remainingSpendingBalance = totalSpendingAllocated - totalSpentSpending;
   const remainingSavingBalance = totalSavingAllocated - totalSpentSaving;
   const totalRemainingBalance = totalAllocated - totalSpentAll;
@@ -284,6 +337,11 @@ export function computePeriodSummary(params: {
 
   return {
     dayStatus,
+    carryIn,
+    carryInTotal,
+    totalAvailable,
+    otherSpendingAllocated,
+    otherSpendingRemaining: otherSpendingAllocated - otherSpendingSpent,
     totalIncome,
     totalAllocated,
     unallocatedIncome,
@@ -305,4 +363,143 @@ export function computePeriodSummary(params: {
     spentToday,
     buckets,
   };
+}
+
+export type CarryChainPeriod = {
+  id: string;
+  name: string;
+  startDate: Date;
+  endDate: Date;
+  incomes: Array<{ amount: number }>;
+  buckets: Array<{
+    id: string;
+    name: string;
+    type: BucketTypeValue;
+    systemKey: string | null;
+    allocatedAmount: number;
+    expenses: Array<{ amount: number }>;
+  }>;
+};
+
+function buildCarryFromPeriod(
+  period: CarryChainPeriod,
+  carryIn: CarryOver | null,
+  now: Date
+): CarryOver | null {
+  const status = computePeriodDayStatus(
+    period.startDate,
+    period.endDate,
+    now
+  ).status;
+
+  const available =
+    period.incomes.reduce((sum, inc) => sum + inc.amount, 0) +
+    (carryIn?.total ?? 0);
+
+  let allocated = 0;
+  let dailyLeft = 0;
+  let dailyName = "Uang Makan";
+  let savingLeft = 0;
+  let spendingLeft = 0;
+  const spendingNames: string[] = [];
+
+  for (const bucket of period.buckets) {
+    const spent = bucket.expenses.reduce((sum, e) => sum + e.amount, 0);
+    const carry =
+      bucket.systemKey === "SAVING" ? (carryIn?.savingAmount ?? 0) : 0;
+    const funds = bucket.allocatedAmount + carry;
+    const remaining = funds - spent;
+    allocated += funds;
+
+    if (bucket.systemKey === "DAILY_SPEND") {
+      dailyLeft = Math.max(0, remaining);
+      dailyName = bucket.name;
+    } else if (bucket.systemKey === "SAVING") {
+      savingLeft = Math.max(0, remaining);
+    } else if (remaining > 0) {
+      spendingLeft += remaining;
+      spendingNames.push(bucket.name);
+    }
+  }
+
+  const unallocated = Math.max(0, available - allocated);
+  const items: CarryOverItem[] = [];
+
+  if (unallocated > 0) {
+    items.push({
+      key: "UNALLOCATED",
+      label: "Sisa dana belum dialokasikan",
+      amount: unallocated,
+      destination: "READY_FUNDS",
+      note: `Otomatis dari ${period.name}`,
+    });
+  }
+  if (spendingLeft > 0) {
+    items.push({
+      key: "SPENDING_LEFTOVER",
+      label: "Sisa pos belanja",
+      amount: spendingLeft,
+      destination: "READY_FUNDS",
+      note: `Otomatis dari ${period.name}: ${spendingNames.join(", ")}`,
+    });
+  }
+  if (dailyLeft > 0) {
+    items.push({
+      key: "DAILY_TO_SAVING",
+      label: `Sisa ${dailyName}`,
+      amount: dailyLeft,
+      destination: "SAVING",
+      note: `Otomatis dipindahkan ke Nabung dari ${period.name}`,
+    });
+  }
+  if (savingLeft > 0) {
+    items.push({
+      key: "SAVING_BALANCE",
+      label: "Saldo Nabung sebelumnya",
+      amount: savingLeft,
+      destination: "SAVING",
+      note: `Otomatis menumpuk dari ${period.name}`,
+    });
+  }
+
+  const readyFundsAmount = unallocated + spendingLeft;
+  const savingAmount = dailyLeft + savingLeft;
+  const total = readyFundsAmount + savingAmount;
+  if (total <= 0) return null;
+
+  return {
+    fromPeriodId: period.id,
+    fromPeriodName: period.name,
+    isFinal: status === "COMPLETED",
+    readyFundsAmount,
+    savingAmount,
+    total,
+    items,
+  };
+}
+
+/**
+ * Computes, for every period, the automatic carry-over coming from the period
+ * immediately before it (by startDate). Derived dynamically on every read.
+ */
+export function computeCarryOverChain(
+  periods: CarryChainPeriod[],
+  now: Date = new Date()
+): Record<string, CarryOver | null> {
+  const sorted = [...periods].sort(
+    (a, b) => a.startDate.getTime() - b.startDate.getTime()
+  );
+  const result: Record<string, CarryOver | null> = {};
+  let previous: { period: CarryChainPeriod; carry: CarryOver | null } | null =
+    null;
+
+  for (const period of sorted) {
+    const carry: CarryOver | null = previous
+      ? buildCarryFromPeriod(previous.period, previous.carry, now)
+      : null;
+    result[period.id] = carry;
+    previous = { period, carry };
+  }
+
+  return result;
 }

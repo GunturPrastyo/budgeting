@@ -110,6 +110,14 @@ export function BucketCard({
                   <span className="font-medium text-slate-700 tabular-nums">
                     {formatIDR(bucket.allocatedAmount)}
                   </span>
+                  {bucket.carryInAmount > 0 && (
+                    <>
+                      <span className="mx-1.5 text-slate-300">|</span>
+                      <span className="font-medium text-emerald-700 tabular-nums">
+                        Bawaan {formatIDR(bucket.carryInAmount)}
+                      </span>
+                    </>
+                  )}
                   <span className="mx-1.5 text-slate-300">|</span>
                   {bucket.expenseCount} transaksi
                 </p>

@@ -7,6 +7,7 @@ import { DailyFoodHeroCard } from "@/components/features/dashboard/daily-food-he
 import { QuickActionDock } from "@/components/features/dashboard/quick-action-dock";
 import { ExpenseList } from "@/components/features/expenses/expense-list";
 import { OnboardingCard } from "@/components/features/periods/onboarding-card";
+import { CarryOverCard } from "@/components/features/periods/carry-over-card";
 import { EmptyState } from "@/components/features/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -65,14 +66,14 @@ export default async function DashboardPage({
   const unallocatedLabel =
     summary.unallocatedIncome < 0
       ? "Melebihi Pemasukan"
-      : summary.unallocatedIncome === 0 && summary.totalIncome > 0
-        ? "Seluruh Pemasukan Teralokasi"
-        : "Dana Belum Dialokasikan";
+      : summary.unallocatedIncome === 0 && summary.totalAvailable > 0
+        ? "Seluruh Dana Teralokasi"
+        : "Dana Siap Dialokasikan";
 
   const unallocatedValueClass =
     summary.unallocatedIncome < 0
       ? "text-rose-600"
-      : summary.unallocatedIncome === 0 && summary.totalIncome > 0
+      : summary.unallocatedIncome === 0 && summary.totalAvailable > 0
         ? "text-emerald-600"
         : "text-sky-600";
 
@@ -86,10 +87,13 @@ export default async function DashboardPage({
         initialSafeDailySpend={summary.safeDailySpend}
         initialSpentToday={summary.spentToday}
         dailyFoodBucket={dailyFoodBucket}
-        remainingSpendingBalance={summary.remainingSpendingBalance}
-        totalSpendingAllocated={summary.totalSpendingAllocated}
+        remainingSpendingBalance={summary.otherSpendingRemaining}
+        totalSpendingAllocated={summary.otherSpendingAllocated}
         remainingSavingBalance={summary.remainingSavingBalance}
-        totalSavingAllocated={summary.totalSavingAllocated}
+        totalSavingAllocated={
+          summary.totalSavingAllocated - (summary.carryIn?.savingAmount ?? 0)
+        }
+        savingCarryIn={summary.carryIn?.savingAmount ?? 0}
       />
 
       {/* 4-Icon Super-App Quick Action Dock (GoPay / BRImo / DANA style) */}
@@ -124,10 +128,10 @@ export default async function DashboardPage({
           <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
             <div>
               <p className="text-[11px] font-medium text-slate-400">
-                Total Pemasukan
+                Total Dana
               </p>
               <p className="mt-0.5 text-sm font-bold text-slate-900 tabular-nums">
-                {formatIDR(summary.totalIncome)}
+                {formatIDR(summary.totalAvailable)}
               </p>
             </div>
             <div>
@@ -141,6 +145,9 @@ export default async function DashboardPage({
           </div>
         </CardContent>
       </Card>
+
+      {/* Saldo Bawaan Otomatis dari periode sebelumnya */}
+      {summary.carryIn && <CarryOverCard carryIn={summary.carryIn} />}
 
       {/* Over-allocated Warning */}
       {summary.unallocatedIncome < 0 && (

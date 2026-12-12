@@ -170,6 +170,15 @@ export default async function BucketDetailPage({
                   <strong className="font-semibold text-slate-800">
                     {formatIDR(bucket.allocatedAmount)}
                   </strong>
+                  {bucket.carryInAmount > 0 && (
+                    <>
+                      <span className="mx-1.5 text-slate-300">|</span>
+                      Bawaan otomatis{" "}
+                      <strong className="font-semibold text-emerald-700">
+                        {formatIDR(bucket.carryInAmount)}
+                      </strong>
+                    </>
+                  )}
                 </span>
               </div>
             </div>

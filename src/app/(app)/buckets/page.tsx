@@ -10,6 +10,7 @@ import { BucketCard } from "@/components/features/buckets/bucket-card";
 import { BucketFormDialog } from "@/components/features/buckets/bucket-form-dialog";
 import { IncomeFormDialog } from "@/components/features/incomes/income-form-dialog";
 import { IncomeList } from "@/components/features/incomes/income-list";
+import { CarryOverCard } from "@/components/features/periods/carry-over-card";
 import { OnboardingCard } from "@/components/features/periods/onboarding-card";
 import { EmptyState } from "@/components/features/shared/empty-state";
 import { Card, CardContent } from "@/components/ui/card";
@@ -46,8 +47,8 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
   const savingBuckets = summary.buckets.filter((b) => b.type === "SAVING");
 
   const allocationPercent =
-    summary.totalIncome > 0
-      ? Math.round((summary.totalAllocated / summary.totalIncome) * 100)
+    summary.totalAvailable > 0
+      ? Math.round((summary.totalAllocated / summary.totalAvailable) * 100)
       : summary.totalAllocated > 0
         ? 100
         : 0;
@@ -55,7 +56,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
 
   const isOverAllocated = summary.unallocatedIncome < 0;
   const isFullyAllocated =
-    summary.totalIncome > 0 && summary.unallocatedIncome === 0;
+    summary.totalAvailable > 0 && summary.unallocatedIncome === 0;
 
   return (
     <div className="space-y-6">
@@ -82,7 +83,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
               <p className="text-lg font-bold tracking-tight text-slate-950 tabular-nums">
                 {formatIDR(summary.totalAllocated)}{" "}
                 <span className="text-xs font-normal text-slate-500">
-                  dari {formatIDR(summary.totalIncome)}
+                  dari {formatIDR(summary.totalAvailable)}
                 </span>
               </p>
             </div>
@@ -133,7 +134,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
               </>
             ) : (
               <span className="text-slate-600">
-                Dana belum dialokasikan:{" "}
+                Dana siap dialokasikan:{" "}
                 <strong className="font-bold text-sky-700 tabular-nums">
                   {formatIDR(summary.unallocatedIncome)}
                 </strong>
@@ -142,6 +143,8 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
           </div>
         </CardContent>
       </Card>
+
+      {summary.carryIn && <CarryOverCard carryIn={summary.carryIn} />}
 
       {/* Section A: Incomes */}
       <section className="space-y-3">

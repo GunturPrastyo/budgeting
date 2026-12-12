@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   computeBucketMetrics,
+  computeCarryOverChain,
   computePeriodDayStatus,
   computePeriodSummary,
   isDailyFoodBucket,
@@ -425,5 +426,73 @@ describe("Zod validation schemas", () => {
       icon: "rocket-invalid",
     });
     assert.equal(invalidIcon.success, false);
+  });
+});
+
+describe("Automatic carry-over between periods", () => {
+  const mk = (
+    id: string,
+    name: string,
+    start: string,
+    end: string,
+    daily: number,
+    dailySpent: number,
+    saving: number,
+    custom: number,
+    customSpent: number,
+    income: number
+  ) => ({
+    id,
+    name,
+    startDate: parseDateInputToUTCNoon(start),
+    endDate: parseDateInputToUTCNoon(end),
+    incomes: [{ amount: income }],
+    buckets: [
+      { id: id + "-d", name: "Uang Makan", type: "SPENDING" as const, systemKey: "DAILY_SPEND", allocatedAmount: daily, expenses: [{ amount: dailySpent }] },
+      { id: id + "-s", name: "Nabung", type: "SAVING" as const, systemKey: "SAVING", allocatedAmount: saving, expenses: [] },
+      { id: id + "-c", name: "Rumah", type: "SPENDING" as const, systemKey: null, allocatedAmount: custom, expenses: [{ amount: customSpent }] },
+    ],
+  });
+
+  it("moves leftover Uang Makan to Nabung and other leftovers to ready funds", () => {
+    const dec = mk("dec", "Desember 2026", "2026-12-10", "2027-01-10", 1_500_000, 1_200_000, 1_000_000, 500_000, 300_000, 5_000_000);
+    const jan = mk("jan", "Januari 2027", "2027-01-10", "2027-02-10", 1_500_000, 0, 1_000_000, 500_000, 0, 5_000_000);
+    const now = new Date("2027-01-11T05:00:00Z");
+
+    const chain = computeCarryOverChain([jan, dec], now);
+    assert.equal(chain["dec"], null);
+
+    const carry = chain["jan"]!;
+    assert.equal(carry.isFinal, true);
+    // Uang Makan 300k + Nabung 1.0M -> saving
+    assert.equal(carry.savingAmount, 1_300_000);
+    // Rumah 200k + unallocated (5.0M - 3.0M = 2.0M) -> ready funds
+    assert.equal(carry.readyFundsAmount, 2_200_000);
+    assert.equal(carry.total, 3_500_000);
+    assert.ok(carry.items.every((i) => i.note.startsWith("Otomatis")));
+
+    const summary = computePeriodSummary({
+      startDate: jan.startDate,
+      endDate: jan.endDate,
+      incomes: jan.incomes,
+      bucketsWithExpenses: jan.buckets.map((b) => ({
+        ...b,
+        icon: undefined,
+        color: "#000000",
+        expenses: b.expenses.map((e) => ({ ...e, spentAt: now })),
+      })),
+      carryIn: carry,
+      now,
+    });
+
+    const saving = summary.buckets.find((b) => b.systemKey === "SAVING")!;
+    assert.equal(saving.carryInAmount, 1_300_000);
+    assert.equal(saving.remainingBalance, 2_300_000);
+    // available 8.5M - allocated (1.5M + 2.3M + 0.5M) = 4.2M ready to allocate
+    assert.equal(summary.totalAvailable, 8_500_000);
+    assert.equal(summary.unallocatedIncome, 4_200_000);
+    // Uang Makan is not mixed with other spending buckets
+    assert.equal(summary.otherSpendingAllocated, 500_000);
+    assert.equal(summary.otherSpendingRemaining, 500_000);
   });
 });

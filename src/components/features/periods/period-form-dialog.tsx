@@ -239,6 +239,15 @@ export function PeriodFormDialog({
             </div>
           )}
 
+          {mode === "create" && existingPeriods.length > 0 && (
+            <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900">
+              <strong>Saldo bawaan otomatis</strong> dari periode sebelumnya:
+              sisa Uang Makan dan saldo Nabung masuk ke Nabung, sedangkan sisa
+              pos belanja dan dana belum dialokasikan menjadi Dana Siap
+              Dialokasikan.
+            </div>
+          )}
+
           {mode === "create" && copyFromPeriodId === "none" && (
             <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
