@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toDateInputValue } from "@/lib/format";
+import { notifyResult } from "@/lib/notify";
 import type { ActionState } from "@/lib/validations/shared";
 
 type IncomeFormDialogProps = {
@@ -49,10 +50,11 @@ export function IncomeFormDialog({
 
   const [state, formAction, isPending] = React.useActionState(
     async (prevState: ActionState, formData: FormData) => {
-      const res =
+      const res = notifyResult(
         mode === "create"
           ? await createIncomeAction(prevState, formData)
-          : await updateIncomeAction(prevState, formData);
+          : await updateIncomeAction(prevState, formData)
+      );
       if (res.success) {
         setOpen(false);
         setFormKey((k) => k + 1);

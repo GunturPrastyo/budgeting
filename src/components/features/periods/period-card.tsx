@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatIDR, formatPeriodRangeID } from "@/lib/format";
+import { notifyResult } from "@/lib/notify";
 import type { PeriodListItem } from "@/services/period.service";
 
 type PeriodCardProps = {
@@ -33,7 +34,7 @@ export function PeriodCard({ period }: PeriodCardProps) {
   const handleDelete = () => {
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await deletePeriodAction(period.id);
+      const res = notifyResult(await deletePeriodAction(period.id));
       if (!res.success && res.message) {
         setErrorMsg(res.message);
       }
@@ -59,7 +60,7 @@ export function PeriodCard({ period }: PeriodCardProps) {
   return (
     <Card className="transition-all duration-150 hover:border-slate-300 hover:shadow-md">
       <CardContent className="p-4">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-col gap-2">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="truncate text-base font-bold tracking-tight text-slate-950">
@@ -78,7 +79,7 @@ export function PeriodCard({ period }: PeriodCardProps) {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-0.5">
+          <div className="flex shrink-0 items-center gap-0.5 self-end">
             <PeriodFormDialog
               mode="edit"
               period={{

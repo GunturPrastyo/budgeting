@@ -75,7 +75,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
       {/* Allocation Health Card */}
       <Card>
         <CardContent className="space-y-3.5 p-4">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-2.5">
             <div className="space-y-0.5">
               <p className="text-xs font-medium text-slate-500">
                 Progres Alokasi Pemasukan
@@ -88,7 +88,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
               </p>
             </div>
             <span
-              className={`rounded-full px-2.5 py-1 text-xs font-bold tabular-nums ${
+              className={`self-end rounded-full px-2.5 py-1 text-xs font-bold tabular-nums ${
                 isOverAllocated
                   ? "bg-rose-50 text-rose-700"
                   : isFullyAllocated

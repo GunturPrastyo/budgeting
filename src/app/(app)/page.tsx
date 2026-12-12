@@ -106,7 +106,7 @@ export default async function DashboardPage({
       {/* Ringkasan Alokasi Pemasukan */}
       <Card>
         <CardContent className="p-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col gap-3">
             <div>
               <p className="text-xs font-medium text-slate-500">
                 {unallocatedLabel}
@@ -119,7 +119,7 @@ export default async function DashboardPage({
             </div>
             <Link
               href={`/buckets${periodQuery}`}
-              className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200/80"
+              className="self-end rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200/80"
             >
               Atur
             </Link>

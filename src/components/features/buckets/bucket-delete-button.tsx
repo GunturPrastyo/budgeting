@@ -16,6 +16,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { notifyResult } from "@/lib/notify";
 
 type BucketDeleteButtonProps = {
   bucketId: string;
@@ -39,7 +40,7 @@ export function BucketDeleteButton({
   const handleDelete = () => {
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await deleteBucketAction(bucketId);
+      const res = notifyResult(await deleteBucketAction(bucketId));
       if (!res.success) {
         setErrorMsg(res.message ?? "Gagal menghapus pos.");
         return;

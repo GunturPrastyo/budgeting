@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { formatDateID, formatIDR } from "@/lib/format";
+import { notifyResult } from "@/lib/notify";
 
 type IncomeItem = {
   id: string;
@@ -40,7 +41,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
   const handleDelete = async (incomeId: string) => {
     setErrorMsg(null);
     setDeletingId(incomeId);
-    const res = await deleteIncomeAction(incomeId);
+    const res = notifyResult(await deleteIncomeAction(incomeId));
     setDeletingId(null);
     if (!res.success && res.message) {
       setErrorMsg(res.message);
@@ -70,7 +71,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
         {incomes.map((income) => (
           <div
             key={income.id}
-            className="flex items-center justify-between gap-3 px-4 py-3.5"
+            className="flex flex-col gap-2 px-4 py-3.5"
           >
             <div className="flex min-w-0 items-center gap-3">
               <span
@@ -91,7 +92,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-0.5">
+            <div className="flex shrink-0 items-center gap-0.5 self-end">
               <span className="mr-1 text-sm font-bold text-emerald-600 tabular-nums">
                 +{formatIDR(income.amount)}
               </span>

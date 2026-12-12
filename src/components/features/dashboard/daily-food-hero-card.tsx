@@ -111,7 +111,7 @@ export function DailyFoodHeroCard({
   return (
     <section className="rounded-3xl bg-[#0b1120] p-5 text-white shadow-lg shadow-slate-900/15 sm:p-6">
       {/* Top Wallet Header */}
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col gap-2.5">
         <div className="space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
             <Utensils className="h-3.5 w-3.5 text-sky-400" />
@@ -152,7 +152,7 @@ export function DailyFoodHeroCard({
         </div>
 
         {dailyFoodBucket && (
-          <span className="shrink-0 rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-xs font-semibold text-sky-300 tabular-nums">
+          <span className="shrink-0 self-end rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-xs font-semibold text-sky-300 tabular-nums">
             {dayBadgeLabel}
           </span>
         )}

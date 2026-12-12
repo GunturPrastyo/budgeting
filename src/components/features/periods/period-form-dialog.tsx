@@ -27,6 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { getDefaultMonthPeriod, toDateInputValue } from "@/lib/format";
+import { notifyResult } from "@/lib/notify";
 import type { ActionState } from "@/lib/validations/shared";
 
 type ExistingPeriodOption = {
@@ -71,9 +72,11 @@ export function PeriodFormDialog({
       formData: FormData
     ): Promise<ActionState<{ periodId?: string }>> => {
       if (mode === "create") {
-        const res = await createPeriodAction(
-          { success: prevState.success, message: prevState.message },
-          formData
+        const res = notifyResult(
+          await createPeriodAction(
+            { success: prevState.success, message: prevState.message },
+            formData
+          )
         );
         if (res.success) {
           setOpen(false);
@@ -86,9 +89,11 @@ export function PeriodFormDialog({
         return res;
       }
 
-      const res = await updatePeriodAction(
-        { success: prevState.success, message: prevState.message },
-        formData
+      const res = notifyResult(
+        await updatePeriodAction(
+          { success: prevState.success, message: prevState.message },
+          formData
+        )
       );
       if (res.success) {
         setOpen(false);

@@ -24,6 +24,7 @@ import {
   BUCKET_COLOR_PRESETS,
   type BucketIconKey,
 } from "@/lib/validations/bucket";
+import { notifyResult } from "@/lib/notify";
 import type { ActionState } from "@/lib/validations/shared";
 
 type BucketFormDialogProps = {
@@ -63,10 +64,11 @@ export function BucketFormDialog({
 
   const [state, formAction, isPending] = React.useActionState(
     async (prevState: ActionState, formData: FormData) => {
-      const res =
+      const res = notifyResult(
         mode === "create"
           ? await createBucketAction(prevState, formData)
-          : await updateBucketAction(prevState, formData);
+          : await updateBucketAction(prevState, formData)
+      );
       if (res.success) {
         setOpen(false);
         setFormKey((k) => k + 1);

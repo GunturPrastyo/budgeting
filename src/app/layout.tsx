@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -60,6 +61,7 @@ export default function RootLayout({
         className="min-h-full bg-[#f4f6f9] font-sans text-slate-900 antialiased selection:bg-slate-900 selection:text-white sm:bg-slate-200/70"
       >
         {children}
+        <Toaster />
       </body>
     </html>
   );

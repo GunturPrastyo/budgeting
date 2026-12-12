@@ -65,7 +65,7 @@ export function BucketCard({
     <Link href={`/buckets/${bucket.id}`} className="group block">
       <Card className="transition-all duration-150 group-hover:border-slate-300 group-hover:shadow-md">
         <CardContent className="p-4">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
@@ -124,7 +124,7 @@ export function BucketCard({
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1 text-right">
+            <div className="flex shrink-0 items-center gap-1 self-end text-right">
               <div>
                 <p className="text-[11px] font-medium text-slate-400">
                   Sisa Saldo

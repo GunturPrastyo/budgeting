@@ -27,6 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatIDR, toDateInputValue } from "@/lib/format";
+import { notifyResult } from "@/lib/notify";
 import type { ActionState } from "@/lib/validations/shared";
 
 export type ExpenseBucketOption = {
@@ -69,10 +70,11 @@ export function ExpenseFormDialog({
 
   const [state, formAction, isPending] = React.useActionState(
     async (prevState: ActionState, formData: FormData) => {
-      const res =
+      const res = notifyResult(
         mode === "create"
           ? await createExpenseAction(prevState, formData)
-          : await updateExpenseAction(prevState, formData);
+          : await updateExpenseAction(prevState, formData)
+      );
       if (res.success) {
         setOpen(false);
         setFormKey((k) => k + 1);

@@ -34,7 +34,7 @@ export function CarryOverCard({ carryIn }: CarryOverCardProps) {
             return (
               <div
                 key={item.key}
-                className="flex items-start justify-between gap-3 py-2.5"
+                className="flex flex-col gap-1.5 py-2.5"
               >
                 <div className="flex min-w-0 items-start gap-2.5">
                   <span
@@ -64,7 +64,7 @@ export function CarryOverCard({ carryIn }: CarryOverCardProps) {
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 text-[13px] font-bold tabular-nums ${
+                  className={`shrink-0 self-end text-[13px] font-bold tabular-nums ${
                     toSaving ? "text-emerald-600" : "text-sky-600"
                   }`}
                 >

@@ -28,6 +28,7 @@ import {
   formatIDR,
   getJakartaDateKey,
 } from "@/lib/format";
+import { notifyResult } from "@/lib/notify";
 import type { ExpenseListItem } from "@/services/expense.service";
 
 type ExpenseListProps = {
@@ -55,7 +56,7 @@ export function ExpenseList({
   const handleDelete = async (expenseId: string) => {
     setErrorMsg(null);
     setDeletingId(expenseId);
-    const res = await deleteExpenseAction(expenseId);
+    const res = notifyResult(await deleteExpenseAction(expenseId));
     setDeletingId(null);
     if (!res.success && res.message) {
       setErrorMsg(res.message);
@@ -84,7 +85,7 @@ export function ExpenseList({
   const renderExpenseRow = (expense: ExpenseListItem) => (
     <div
       key={expense.id}
-      className="flex items-center justify-between gap-3 px-4 py-3.5"
+      className="flex flex-col gap-2 px-4 py-3.5"
     >
       <div className="flex min-w-0 items-center gap-3">
         <span
@@ -123,7 +124,7 @@ export function ExpenseList({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-0.5">
+      <div className="flex shrink-0 items-center gap-0.5 self-end">
         <span className="mr-1 text-sm font-bold text-slate-950 tabular-nums">
           -{formatIDR(expense.amount)}
         </span>
