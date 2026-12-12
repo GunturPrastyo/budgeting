@@ -19,7 +19,7 @@ import { requireSessionUser } from "@/lib/session";
 import { getPeriodDashboardData } from "@/services/period.service";
 
 export const metadata: Metadata = {
-  title: "Alokasi Pos & Pemasukan",
+  title: "Kantong & Pemasukan",
 };
 
 type BucketsPageProps = {
@@ -58,66 +58,67 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
     summary.totalIncome > 0 && summary.unallocatedIncome === 0;
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       {/* Page Header */}
       <div className="space-y-1">
-        <h1 className="text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
-          Alokasi Pos &amp; Pemasukan
+        <h1 className="text-xl font-bold tracking-tight text-slate-950">
+          Kantong &amp; Pemasukan
         </h1>
-        <p className="text-sm text-slate-400">
-          {activePeriod.name} •{" "}
+        <p className="text-xs text-slate-500">
+          {activePeriod.name}
+          <span className="mx-1.5 text-slate-300">|</span>
           {formatPeriodRangeID(activePeriod.startDate, activePeriod.endDate)}
         </p>
       </div>
 
       {/* Allocation Health Card */}
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <CardContent className="space-y-3.5 p-4">
           <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1">
-              <p className="text-xs font-medium text-slate-400">
+            <div className="space-y-0.5">
+              <p className="text-xs font-medium text-slate-500">
                 Progres Alokasi Pemasukan
               </p>
-              <p className="text-xl font-bold tracking-tight text-slate-50 tabular-nums sm:text-2xl">
+              <p className="text-lg font-bold tracking-tight text-slate-950 tabular-nums">
                 {formatIDR(summary.totalAllocated)}{" "}
-                <span className="text-sm font-normal text-slate-400">
+                <span className="text-xs font-normal text-slate-500">
                   dari {formatIDR(summary.totalIncome)}
                 </span>
               </p>
             </div>
             <span
-              className={`rounded-full border px-3 py-1 text-xs font-semibold tabular-nums ${
+              className={`rounded-full px-2.5 py-1 text-xs font-bold tabular-nums ${
                 isOverAllocated
-                  ? "border-rose-500/30 bg-rose-500/15 text-rose-300"
+                  ? "bg-rose-50 text-rose-700"
                   : isFullyAllocated
-                    ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
-                    : "border-slate-700 bg-slate-800 text-sky-300"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-sky-50 text-sky-700"
               }`}
             >
               {allocationPercent}%
             </span>
           </div>
 
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
             <div
               className={`h-full rounded-full transition-all duration-300 ${
                 isOverAllocated
-                  ? "bg-rose-500"
+                  ? "bg-rose-600"
                   : isFullyAllocated
-                    ? "bg-emerald-400"
-                    : "bg-sky-400"
+                    ? "bg-emerald-600"
+                    : "bg-[#0b1120]"
               }`}
               style={{ width: `${clampedAllocation}%` }}
             />
           </div>
 
-          <div className="flex items-center gap-2 text-xs sm:text-sm">
+          <div className="flex items-center gap-2 text-xs">
             {isOverAllocated ? (
               <>
-                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
-                <span className="text-rose-300">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+                <span className="text-rose-700">
                   Alokasi melebihi pemasukan sebesar{" "}
-                  <strong className="font-semibold text-rose-200 tabular-nums">
+                  <strong className="font-semibold tabular-nums">
                     {formatIDR(Math.abs(summary.unallocatedIncome))}
                   </strong>
                   .
@@ -125,15 +126,15 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
               </>
             ) : isFullyAllocated ? (
               <>
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                <span className="text-emerald-300">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span className="text-emerald-700">
                   Seluruh pemasukan telah teralokasi (Rp 0 tersisa).
                 </span>
               </>
             ) : (
-              <span className="text-slate-300">
+              <span className="text-slate-600">
                 Dana belum dialokasikan:{" "}
-                <strong className="font-semibold text-sky-400 tabular-nums">
+                <strong className="font-bold text-sky-700 tabular-nums">
                   {formatIDR(summary.unallocatedIncome)}
                 </strong>
               </span>
@@ -143,20 +144,20 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
       </Card>
 
       {/* Section A: Incomes */}
-      <section className="space-y-3.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="space-y-0.5">
+      <section className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold tracking-tight text-slate-50 sm:text-lg">
+              <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
                 Sumber Pemasukan
               </h2>
-              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-200 tabular-nums">
+              <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
                 {activePeriod.incomes.length}
               </span>
             </div>
-            <p className="text-xs text-slate-400 tabular-nums">
+            <p className="text-xs text-slate-500 tabular-nums">
               Total masuk:{" "}
-              <span className="font-medium text-emerald-400">
+              <span className="font-semibold text-emerald-700">
                 {formatIDR(summary.totalIncome)}
               </span>
             </p>
@@ -167,23 +168,22 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
         <IncomeList periodId={activePeriod.id} incomes={activePeriod.incomes} />
       </section>
 
-      <Separator className="bg-slate-800/80" />
+      <Separator className="bg-slate-200/80" />
 
       {/* Section B: Buckets */}
-      <section className="space-y-5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="space-y-0.5">
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold tracking-tight text-slate-50 sm:text-lg">
-                Daftar Pos Anggaran
+              <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
+                Daftar Kantong
               </h2>
-              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-200 tabular-nums">
+              <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
                 {summary.buckets.length}
               </span>
             </div>
-            <p className="text-xs text-slate-400">
-              Pilih pos untuk melihat detail pengeluaran atau mengubah nominal
-              alokasi.
+            <p className="text-xs text-slate-500">
+              Pilih kantong untuk melihat mutasi atau mengubah alokasi.
             </p>
           </div>
           <BucketFormDialog
@@ -196,8 +196,8 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
         {summary.buckets.length === 0 ? (
           <EmptyState
             icon={Layers}
-            title="Belum ada pos anggaran"
-            description="Buat pos seperti Uang Makan, Kebutuhan Rumah, atau Nabung untuk membagi pemasukan Anda."
+            title="Belum ada kantong anggaran"
+            description="Buat kantong seperti Uang Makan, Kebutuhan Rumah, atau Nabung untuk membagi pemasukan Anda."
             action={
               <BucketFormDialog
                 mode="create"
@@ -207,14 +207,14 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
             }
           />
         ) : (
-          <div className="space-y-6">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                  <Wallet className="h-3.5 w-3.5 text-slate-400" />
+          <div className="space-y-5">
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between px-0.5">
+                <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-slate-500 uppercase">
+                  <Wallet className="h-3.5 w-3.5" />
                   <span>Pos Belanja ({spendingBuckets.length})</span>
                 </h3>
-                <span className="text-xs font-semibold text-slate-200 tabular-nums">
+                <span className="text-xs font-bold text-slate-700 tabular-nums">
                   {formatIDR(summary.totalSpendingAllocated)}
                 </span>
               </div>
@@ -232,7 +232,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
                   }
                 />
               ) : (
-                <div className="grid gap-3.5">
+                <div className="grid gap-3">
                   {spendingBuckets.map((bucket) => (
                     <BucketCard
                       key={bucket.id}
@@ -247,17 +247,17 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
             </div>
 
             {savingBuckets.length > 0 && (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between px-1">
-                  <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between px-0.5">
+                  <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-emerald-700 uppercase">
                     <PiggyBank className="h-3.5 w-3.5" />
                     <span>Pos Tabungan ({savingBuckets.length})</span>
                   </h3>
-                  <span className="text-xs font-semibold text-emerald-400 tabular-nums">
+                  <span className="text-xs font-bold text-emerald-700 tabular-nums">
                     {formatIDR(summary.totalSavingAllocated)}
                   </span>
                 </div>
-                <div className="grid gap-3.5">
+                <div className="grid gap-3">
                   {savingBuckets.map((bucket) => (
                     <BucketCard
                       key={bucket.id}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Loader2, ReceiptText, Trash2 } from "lucide-react";
+import { ArrowUpRight, Loader2, ReceiptText, Trash2 } from "lucide-react";
 import { deleteExpenseAction } from "@/actions/expense.actions";
 import {
   ExpenseFormDialog,
@@ -45,8 +45,8 @@ export function ExpenseList({
   groupByDate = true,
   showBucketBadge = true,
   defaultBucketId,
-  emptyTitle = "Belum ada pengeluaran",
-  emptyDescription = "Catat pengeluaran Anda agar sisa saldo setiap pos anggaran selalu terpantau akurat.",
+  emptyTitle = "Belum ada mutasi pengeluaran",
+  emptyDescription = "Catat pengeluaran Anda agar sisa saldo setiap kantong anggaran selalu terpantau akurat.",
 }: ExpenseListProps) {
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
@@ -83,35 +83,43 @@ export function ExpenseList({
   const renderExpenseRow = (expense: ExpenseListItem) => (
     <div
       key={expense.id}
-      className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4"
+      className="flex items-center justify-between gap-3 px-4 py-3.5"
     >
       <div className="flex min-w-0 items-center gap-3">
         <span
-          className="h-3 w-3 shrink-0 rounded-full"
-          style={{ backgroundColor: expense.bucket.color }}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          style={{
+            backgroundColor: `${expense.bucket.color}16`,
+            color: expense.bucket.color,
+          }}
           aria-hidden="true"
-        />
+        >
+          <ArrowUpRight className="h-4 w-4 stroke-[2.25px]" />
+        </span>
+
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-slate-100 sm:text-[15px]">
+          <p className="truncate text-sm font-semibold text-slate-900">
             {expense.description}
           </p>
-          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
             {showBucketBadge && (
               <Link
                 href={`/buckets/${expense.bucket.id}`}
-                className="font-medium text-slate-300 hover:text-white hover:underline"
+                className="font-medium text-slate-700 hover:text-slate-950 hover:underline"
               >
                 {expense.bucket.name}
               </Link>
             )}
-            {showBucketBadge && !groupByDate && <span>•</span>}
+            {showBucketBadge && !groupByDate && (
+              <span className="text-slate-300">|</span>
+            )}
             {!groupByDate && <span>{formatDateID(expense.spentAt)}</span>}
           </div>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
-        <span className="mr-1.5 text-sm font-bold text-rose-300 tabular-nums sm:text-[15px]">
+      <div className="flex shrink-0 items-center gap-0.5">
+        <span className="mr-1 text-sm font-bold text-slate-950 tabular-nums">
           -{formatIDR(expense.amount)}
         </span>
 
@@ -132,14 +140,14 @@ export function ExpenseList({
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 rounded-lg text-slate-500 hover:bg-rose-500/15 hover:text-rose-400"
+              className="h-8 w-8 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"
               aria-label="Hapus pengeluaran"
               disabled={deletingId === expense.id}
             >
               {deletingId === expense.id ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-3.5 w-3.5" />
               )}
             </Button>
           </AlertDialogTrigger>
@@ -148,9 +156,9 @@ export function ExpenseList({
               <AlertDialogTitle>Hapus pengeluaran ini?</AlertDialogTitle>
               <AlertDialogDescription>
                 Pengeluaran &ldquo;{expense.description}&rdquo; sebesar{" "}
-                {formatIDR(expense.amount)} akan dihapus dan saldo pos{" "}
-                <strong className="text-slate-100">{expense.bucket.name}</strong>{" "}
-                akan bertambah kembali secara otomatis.
+                {formatIDR(expense.amount)} akan dihapus dan saldo kantong{" "}
+                <strong>{expense.bucket.name}</strong> akan bertambah kembali
+                secara otomatis.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -172,11 +180,11 @@ export function ExpenseList({
     return (
       <div className="space-y-2.5">
         {errorMsg && (
-          <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+          <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
             {errorMsg}
           </p>
         )}
-        <div className="divide-y divide-slate-800/80 rounded-2xl border border-slate-800/90 bg-slate-900/85 shadow-sm shadow-black/25">
+        <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
           {expenses.map(renderExpenseRow)}
         </div>
       </div>
@@ -204,9 +212,9 @@ export function ExpenseList({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {errorMsg && (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
           {errorMsg}
         </p>
       )}
@@ -214,12 +222,12 @@ export function ExpenseList({
       {Array.from(grouped.entries()).map(([dateKey, group]) => (
         <section key={dateKey} className="space-y-2">
           <div className="flex items-center justify-between px-1 text-xs">
-            <h3 className="font-semibold text-slate-400">{group.label}</h3>
-            <span className="font-semibold text-slate-300 tabular-nums">
+            <h3 className="font-semibold text-slate-600">{group.label}</h3>
+            <span className="font-semibold text-slate-700 tabular-nums">
               Total {formatIDR(group.total)}
             </span>
           </div>
-          <div className="divide-y divide-slate-800/80 rounded-2xl border border-slate-800/90 bg-slate-900/85 shadow-sm shadow-black/25">
+          <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
             {group.items.map(renderExpenseRow)}
           </div>
         </section>

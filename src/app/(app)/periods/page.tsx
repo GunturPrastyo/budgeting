@@ -17,13 +17,13 @@ export default async function PeriodsPage() {
   const existingOptions = periods.map((p) => ({ id: p.id, name: p.name }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-slate-950">
             Periode Anggaran
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-xs text-slate-500">
             Kelola siklus bulanan atau periode gajian Anda.
           </p>
         </div>
@@ -39,13 +39,13 @@ export default async function PeriodsPage() {
         <EmptyState
           icon={CalendarRange}
           title="Belum ada periode anggaran"
-          description="Buat periode anggaran pertama Anda (misalnya Desember 2026) untuk mulai mencatat pemasukan dan alokasi pos."
+          description="Buat periode anggaran pertama Anda (misalnya Desember 2026) untuk mulai mencatat pemasukan dan kantong anggaran."
           action={
             <PeriodFormDialog mode="create" redirectOnCreate={true} />
           }
         />
       ) : (
-        <div className="grid gap-3.5">
+        <div className="grid gap-3">
           {periods.map((period) => (
             <PeriodCard key={period.id} period={period} />
           ))}

@@ -144,7 +144,7 @@ export function PeriodFormDialog({
           )}
 
           {state.message && !state.success && (
-            <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
               {state.message}
             </p>
           )}
@@ -160,7 +160,7 @@ export function PeriodFormDialog({
               disabled={isPending}
             />
             {state.fieldErrors?.name && (
-              <p className="text-xs text-rose-400">{state.fieldErrors.name[0]}</p>
+              <p className="text-xs text-rose-600">{state.fieldErrors.name[0]}</p>
             )}
           </div>
 
@@ -176,7 +176,7 @@ export function PeriodFormDialog({
                 disabled={isPending}
               />
               {state.fieldErrors?.startDate && (
-                <p className="text-xs text-rose-400">
+                <p className="text-xs text-rose-600">
                   {state.fieldErrors.startDate[0]}
                 </p>
               )}
@@ -193,7 +193,7 @@ export function PeriodFormDialog({
                 disabled={isPending}
               />
               {state.fieldErrors?.endDate && (
-                <p className="text-xs text-rose-400">
+                <p className="text-xs text-rose-600">
                   {state.fieldErrors.endDate[0]}
                 </p>
               )}
@@ -235,15 +235,15 @@ export function PeriodFormDialog({
           )}
 
           {mode === "create" && copyFromPeriodId === "none" && (
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs leading-relaxed text-slate-300">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
               <input
                 type="checkbox"
                 checked={useStarterBuckets}
                 onChange={(e) => setUseStarterBuckets(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-600 accent-slate-100"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-slate-900"
               />
               <span>
-                <strong className="block text-slate-100">
+                <strong className="block text-slate-900">
                   Siapkan Pos Tabungan (&ldquo;Nabung&rdquo;) otomatis
                 </strong>
                 Hanya membuat pos Nabung secara otomatis; daftar Pos Belanja

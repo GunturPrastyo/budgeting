@@ -97,7 +97,7 @@ export function IncomeFormDialog({
           )}
 
           {state.message && !state.success && (
-            <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
               {state.message}
             </p>
           )}
@@ -113,7 +113,7 @@ export function IncomeFormDialog({
               disabled={isPending}
             />
             {state.fieldErrors?.title && (
-              <p className="text-xs text-rose-400">{state.fieldErrors.title[0]}</p>
+              <p className="text-xs text-rose-600">{state.fieldErrors.title[0]}</p>
             )}
           </div>
 
@@ -128,7 +128,7 @@ export function IncomeFormDialog({
               disabled={isPending}
             />
             {state.fieldErrors?.amount && (
-              <p className="text-xs text-rose-400">
+              <p className="text-xs text-rose-600">
                 {state.fieldErrors.amount[0]}
               </p>
             )}
@@ -145,7 +145,7 @@ export function IncomeFormDialog({
               disabled={isPending}
             />
             {state.fieldErrors?.receivedAt && (
-              <p className="text-xs text-rose-400">
+              <p className="text-xs text-rose-600">
                 {state.fieldErrors.receivedAt[0]}
               </p>
             )}
@@ -162,7 +162,7 @@ export function IncomeFormDialog({
               disabled={isPending}
             />
             {state.fieldErrors?.notes && (
-              <p className="text-xs text-rose-400">{state.fieldErrors.notes[0]}</p>
+              <p className="text-xs text-rose-600">{state.fieldErrors.notes[0]}</p>
             )}
           </div>
 

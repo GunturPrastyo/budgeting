@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     template: "%s | AlokasiPos",
   },
   description:
-    "Aplikasi keuangan pribadi berbasis metode Alokasi Pos (Envelope Budgeting) untuk mengatur pemasukan, pos anggaran, dan jatah belanja harian.",
+    "Aplikasi keuangan pribadi berbasis metode Alokasi Pos (Envelope Budgeting) untuk mengatur pemasukan, kantong anggaran, dan jatah makan harian.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050810",
+  themeColor: "#0b1120",
 };
 
 export default function RootLayout({
@@ -37,11 +37,11 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`dark ${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full bg-[#050810] font-sans text-slate-100 antialiased selection:bg-slate-200 selection:text-slate-950"
+        className="min-h-full bg-[#f4f6f9] font-sans text-slate-900 antialiased selection:bg-slate-900 selection:text-white sm:bg-slate-200/70"
       >
         {children}
       </body>

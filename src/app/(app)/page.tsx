@@ -4,9 +4,8 @@ import { AlertTriangle, ArrowRight, Layers, Plus } from "lucide-react";
 import { BucketCard } from "@/components/features/buckets/bucket-card";
 import { BucketFormDialog } from "@/components/features/buckets/bucket-form-dialog";
 import { DailyFoodHeroCard } from "@/components/features/dashboard/daily-food-hero-card";
-import { ExpenseFormDialog } from "@/components/features/expenses/expense-form-dialog";
+import { QuickActionDock } from "@/components/features/dashboard/quick-action-dock";
 import { ExpenseList } from "@/components/features/expenses/expense-list";
-import { IncomeFormDialog } from "@/components/features/incomes/income-form-dialog";
 import { OnboardingCard } from "@/components/features/periods/onboarding-card";
 import { EmptyState } from "@/components/features/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -72,24 +71,14 @@ export default async function DashboardPage({
 
   const unallocatedValueClass =
     summary.unallocatedIncome < 0
-      ? "text-rose-400"
+      ? "text-rose-600"
       : summary.unallocatedIncome === 0 && summary.totalIncome > 0
-        ? "text-emerald-400"
-        : "text-sky-400";
+        ? "text-emerald-600"
+        : "text-sky-600";
 
   return (
-    <div className="space-y-7">
-      {/* Page Header */}
-      <div className="space-y-1">
-        <p className="text-xs font-medium text-slate-400">
-          Selamat datang, {user.name}
-        </p>
-        <h1 className="truncate text-2xl font-bold tracking-tight text-slate-50">
-          {activePeriod.name}
-        </h1>
-      </div>
-
-      {/* Realtime Daily Food Spend Hero Card (exclusively Uang Makan) */}
+    <div className="space-y-5">
+      {/* Dark Wallet Hero Card (exclusively Uang Makan) */}
       <DailyFoodHeroCard
         periodStartIso={periodStartIso}
         periodEndIso={periodEndIso}
@@ -103,30 +92,49 @@ export default async function DashboardPage({
         totalSavingAllocated={summary.totalSavingAllocated}
       />
 
+      {/* 4-Icon Super-App Quick Action Dock (GoPay / BRImo / DANA style) */}
+      <QuickActionDock
+        periodId={activePeriod.id}
+        unallocatedIncome={summary.unallocatedIncome}
+        buckets={bucketOptions}
+      />
+
       {/* Ringkasan Alokasi Pemasukan */}
       <Card>
-        <CardContent className="p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-xs font-medium text-slate-400">
-              {unallocatedLabel}
-            </p>
-            <p
-              className={`text-lg font-bold tracking-tight tabular-nums sm:text-xl ${unallocatedValueClass}`}
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-medium text-slate-500">
+                {unallocatedLabel}
+              </p>
+              <p
+                className={`mt-0.5 text-lg font-bold tracking-tight tabular-nums ${unallocatedValueClass}`}
+              >
+                {formatIDR(Math.abs(summary.unallocatedIncome))}
+              </p>
+            </div>
+            <Link
+              href={`/buckets${periodQuery}`}
+              className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200/80"
             >
-              {formatIDR(Math.abs(summary.unallocatedIncome))}
-            </p>
+              Atur
+            </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-4 border-t border-slate-800/80 pt-4">
+          <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
             <div>
-              <p className="text-xs text-slate-400">Total Pemasukan</p>
-              <p className="mt-1 text-sm font-semibold text-slate-50 tabular-nums sm:text-base">
+              <p className="text-[11px] font-medium text-slate-400">
+                Total Pemasukan
+              </p>
+              <p className="mt-0.5 text-sm font-bold text-slate-900 tabular-nums">
                 {formatIDR(summary.totalIncome)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-slate-400">Sudah Dialokasikan</p>
-              <p className="mt-1 text-sm font-semibold text-slate-50 tabular-nums sm:text-base">
+              <p className="text-[11px] font-medium text-slate-400">
+                Sudah Dialokasikan
+              </p>
+              <p className="mt-0.5 text-sm font-bold text-slate-900 tabular-nums">
                 {formatIDR(summary.totalAllocated)}
               </p>
             </div>
@@ -136,84 +144,34 @@ export default async function DashboardPage({
 
       {/* Over-allocated Warning */}
       {summary.unallocatedIncome < 0 && (
-        <div className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-200 sm:text-sm">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-800">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <p>
-            Total alokasi pos melebihi pemasukan sebesar{" "}
-            <strong className="font-semibold text-rose-100 tabular-nums">
+            Total alokasi kantong melebihi pemasukan sebesar{" "}
+            <strong className="font-semibold tabular-nums">
               {formatIDR(Math.abs(summary.unallocatedIncome))}
             </strong>
-            . Tambahkan pemasukan atau sesuaikan nominal pos di halaman Alokasi
-            Pos.
+            . Tambahkan pemasukan atau sesuaikan nominal di menu Kantong.
           </p>
         </div>
       )}
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        <ExpenseFormDialog
-          mode="create"
-          buckets={bucketOptions}
-          trigger={
-            <Button
-              size="default"
-              className="col-span-2 h-11 w-full gap-2 rounded-xl text-sm font-semibold sm:col-span-1"
-              disabled={bucketOptions.length === 0}
-            >
-              <Plus className="h-4 w-4" />
-              <span>Catat Pengeluaran</span>
-            </Button>
-          }
-        />
-
-        <IncomeFormDialog
-          mode="create"
-          periodId={activePeriod.id}
-          trigger={
-            <Button
-              variant="outline"
-              size="default"
-              className="h-11 w-full gap-1.5 rounded-xl border-slate-800 bg-slate-900/90 text-sm font-medium text-slate-100 hover:bg-slate-800 hover:text-white"
-            >
-              <Plus className="h-4 w-4 text-emerald-400" />
-              <span>Pemasukan</span>
-            </Button>
-          }
-        />
-
-        <BucketFormDialog
-          mode="create"
-          periodId={activePeriod.id}
-          unallocatedIncome={summary.unallocatedIncome}
-          trigger={
-            <Button
-              variant="outline"
-              size="default"
-              className="h-11 w-full gap-1.5 rounded-xl border-slate-800 bg-slate-900/90 text-sm font-medium text-slate-100 hover:bg-slate-800 hover:text-white"
-            >
-              <Plus className="h-4 w-4 text-sky-400" />
-              <span>Buat Pos</span>
-            </Button>
-          }
-        />
-      </div>
-
-      {/* Buckets Section */}
-      <section className="space-y-3.5">
-        <div className="flex items-center justify-between gap-2">
+      {/* Kantong / Pos Anggaran Section */}
+      <section className="space-y-3 pt-1">
+        <div className="flex items-center justify-between gap-2 px-0.5">
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold tracking-tight text-slate-50 sm:text-lg">
-              Pos Anggaran
+            <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
+              Kantong Anggaran
             </h2>
-            <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-200 tabular-nums">
+            <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
               {summary.buckets.length}
             </span>
           </div>
           <Link
             href={`/buckets${periodQuery}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 transition-colors hover:text-sky-300 sm:text-sm"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 transition-colors hover:text-sky-700"
           >
-            <span>Kelola pos</span>
+            <span>Lihat semua</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -221,8 +179,8 @@ export default async function DashboardPage({
         {summary.buckets.length === 0 ? (
           <EmptyState
             icon={Layers}
-            title="Belum ada pos anggaran"
-            description="Buat pos sesuai kebutuhan Anda, seperti Uang Makan, Kebutuhan Rumah, dan Nabung untuk mulai membagi pemasukan."
+            title="Belum ada kantong anggaran"
+            description="Buat kantong sesuai kebutuhan Anda, seperti Uang Makan, Kebutuhan Rumah, dan Nabung untuk mulai membagi pemasukan."
             action={
               <BucketFormDialog
                 mode="create"
@@ -232,18 +190,18 @@ export default async function DashboardPage({
             }
           />
         ) : (
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             {spendingBuckets.length === 0 && (
-              <Card className="border-dashed border-slate-800 bg-slate-900/40 shadow-none">
-                <CardContent className="flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
+              <Card className="border-dashed border-slate-300 shadow-none">
+                <CardContent className="flex flex-col items-start justify-between gap-3 p-4">
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-slate-100">
+                    <p className="text-sm font-bold text-slate-950">
                       Belum ada Pos Belanja
                     </p>
-                    <p className="text-xs leading-relaxed text-slate-400">
-                      Buat pos belanja Anda sendiri. Beri nama{" "}
-                      <strong className="text-sky-300">Uang Makan</strong>{" "}
-                      untuk mengaktifkan jatah belanja harian.
+                    <p className="text-xs leading-relaxed text-slate-500">
+                      Buat kantong belanja Anda sendiri. Beri nama{" "}
+                      <strong className="text-sky-700">Uang Makan</strong> untuk
+                      mengaktifkan jatah makan harian.
                     </p>
                   </div>
                   <BucketFormDialog
@@ -251,7 +209,7 @@ export default async function DashboardPage({
                     periodId={activePeriod.id}
                     unallocatedIncome={summary.unallocatedIncome}
                     trigger={
-                      <Button size="sm" className="shrink-0 gap-1.5 rounded-xl">
+                      <Button size="sm" className="gap-1.5 rounded-xl">
                         <Plus className="h-4 w-4" />
                         <span>Buat Pos Belanja</span>
                       </Button>
@@ -260,7 +218,7 @@ export default async function DashboardPage({
                 </CardContent>
               </Card>
             )}
-            <div className="grid gap-3.5">
+            <div className="grid gap-3">
               {summary.buckets.map((bucket) => (
                 <BucketCard
                   key={bucket.id}
@@ -275,15 +233,15 @@ export default async function DashboardPage({
         )}
       </section>
 
-      {/* Recent Expenses Section */}
-      <section className="space-y-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-bold tracking-tight text-slate-50 sm:text-lg">
-            Pengeluaran Terbaru
+      {/* Mutasi Terbaru Section */}
+      <section className="space-y-3 pt-1">
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
+            Mutasi Terbaru
           </h2>
           <Link
             href={`/transactions${periodQuery}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 transition-colors hover:text-sky-300 sm:text-sm"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 transition-colors hover:text-sky-700"
           >
             <span>Lihat semua</span>
             <ArrowRight className="h-3.5 w-3.5" />

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Banknote, Loader2, Trash2 } from "lucide-react";
+import { ArrowDownLeft, Banknote, Loader2, Trash2 } from "lucide-react";
 import { deleteIncomeAction } from "@/actions/income.actions";
 import { IncomeFormDialog } from "@/components/features/incomes/income-form-dialog";
 import { EmptyState } from "@/components/features/shared/empty-state";
@@ -52,7 +52,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
       <EmptyState
         icon={Banknote}
         title="Belum ada pemasukan"
-        description="Tambahkan gaji atau penghasilan periode ini agar Anda dapat membagi alokasi ke setiap pos anggaran."
+        description="Tambahkan gaji atau penghasilan periode ini agar Anda dapat membagi alokasi ke setiap kantong anggaran."
         action={<IncomeFormDialog mode="create" periodId={periodId} />}
       />
     );
@@ -61,29 +61,38 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
   return (
     <div className="space-y-2.5">
       {errorMsg && (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
           {errorMsg}
         </p>
       )}
 
-      <div className="divide-y divide-slate-800/80 rounded-2xl border border-slate-800/90 bg-slate-900/85 shadow-sm shadow-black/25">
+      <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
         {incomes.map((income) => (
           <div
             key={income.id}
-            className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4"
+            className="flex items-center justify-between gap-3 px-4 py-3.5"
           >
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-100 sm:text-[15px]">
-                {income.title}
-              </p>
-              <p className="mt-0.5 truncate text-xs text-slate-400">
-                {formatDateID(income.receivedAt)}
-                {income.notes ? ` • ${income.notes}` : ""}
-              </p>
+            <div className="flex min-w-0 items-center gap-3">
+              <span
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                aria-hidden="true"
+              >
+                <ArrowDownLeft className="h-4 w-4 stroke-[2.25px]" />
+              </span>
+
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-slate-900">
+                  {income.title}
+                </p>
+                <p className="mt-0.5 truncate text-xs text-slate-500">
+                  {formatDateID(income.receivedAt)}
+                  {income.notes ? ` | ${income.notes}` : ""}
+                </p>
+              </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
-              <span className="mr-1.5 text-sm font-bold text-emerald-400 tabular-nums sm:text-[15px]">
+            <div className="flex shrink-0 items-center gap-0.5">
+              <span className="mr-1 text-sm font-bold text-emerald-600 tabular-nums">
                 +{formatIDR(income.amount)}
               </span>
 
@@ -98,14 +107,14 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 rounded-lg text-slate-500 hover:bg-rose-500/15 hover:text-rose-400"
+                    className="h-8 w-8 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                     aria-label="Hapus pemasukan"
                     disabled={deletingId === income.id}
                   >
                     {deletingId === income.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-3.5 w-3.5" />
                     )}
                   </Button>
                 </AlertDialogTrigger>

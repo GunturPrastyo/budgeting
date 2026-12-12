@@ -59,7 +59,7 @@ export function CurrencyInput({
   return (
     <div className={cn("space-y-2", className)}>
       <div className="relative">
-        <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-medium text-slate-400">
+        <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-slate-500">
           Rp
         </span>
         <Input
@@ -71,7 +71,7 @@ export function CurrencyInput({
           placeholder={placeholder}
           value={currentAmount > 0 ? formatThousandID(currentAmount) : ""}
           onChange={handleChange}
-          className="pl-10 text-base font-semibold tabular-nums"
+          className="h-11 rounded-xl pl-10 text-base font-bold text-slate-950 tabular-nums"
           aria-required={required}
         />
         <input
@@ -90,7 +90,7 @@ export function CurrencyInput({
                 type="button"
                 disabled={disabled}
                 onClick={() => updateAmount(currentAmount + increment)}
-                className="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700 hover:text-white disabled:opacity-50"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 active:bg-slate-200 disabled:opacity-50"
               >
                 +{increment / 1000}rb
               </button>
@@ -101,7 +101,7 @@ export function CurrencyInput({
               type="button"
               disabled={disabled}
               onClick={() => updateAmount(quickFillAmount)}
-              className="rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/25 disabled:opacity-50"
+              className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-50"
             >
               {quickFillLabel ??
                 `Gunakan Sisa (Rp ${formatThousandID(quickFillAmount)})`}

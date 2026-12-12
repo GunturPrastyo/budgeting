@@ -82,6 +82,85 @@ export async function listUserPeriodsBrief(
   });
 }
 
+export async function listPeriodsWithBucketOptions(userId: string): Promise<{
+  periods: PeriodBrief[];
+  defaultActivePeriodId?: string;
+  bucketsByPeriod: Record<
+    string,
+    Array<{
+      id: string;
+      name: string;
+      color: string;
+      remainingBalance: number;
+    }>
+  >;
+}> {
+  const rows = await prisma.period.findMany({
+    where: { userId },
+    select: {
+      id: true,
+      name: true,
+      startDate: true,
+      endDate: true,
+      buckets: {
+        select: {
+          id: true,
+          name: true,
+          color: true,
+          allocatedAmount: true,
+          expenses: {
+            select: { amount: true },
+          },
+        },
+        orderBy: [{ type: "asc" }, { createdAt: "asc" }],
+      },
+    },
+    orderBy: [{ startDate: "desc" }, { createdAt: "desc" }],
+  });
+
+  const periods: PeriodBrief[] = rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    startDate: row.startDate,
+    endDate: row.endDate,
+  }));
+
+  const now = new Date();
+  const active =
+    periods.find(
+      (p) =>
+        computePeriodDayStatus(p.startDate, p.endDate, now).status === "ACTIVE"
+    ) ?? periods[0];
+
+  const bucketsByPeriod: Record<
+    string,
+    Array<{
+      id: string;
+      name: string;
+      color: string;
+      remainingBalance: number;
+    }>
+  > = {};
+
+  for (const row of rows) {
+    bucketsByPeriod[row.id] = row.buckets.map((bucket) => {
+      const spent = bucket.expenses.reduce((sum, item) => sum + item.amount, 0);
+      return {
+        id: bucket.id,
+        name: bucket.name,
+        color: bucket.color,
+        remainingBalance: bucket.allocatedAmount - spent,
+      };
+    });
+  }
+
+  return {
+    periods,
+    defaultActivePeriodId: active?.id,
+    bucketsByPeriod,
+  };
+}
+
 export async function listUserPeriods(
   userId: string
 ): Promise<PeriodListItem[]> {

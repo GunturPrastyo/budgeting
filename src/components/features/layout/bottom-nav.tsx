@@ -2,16 +2,29 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { CalendarRange, Home, Layers, ReceiptText } from "lucide-react";
+import {
+  ArrowLeftRight,
+  CalendarRange,
+  Home,
+  Layers,
+  Plus,
+} from "lucide-react";
+import {
+  ExpenseFormDialog,
+  type ExpenseBucketOption,
+} from "@/components/features/expenses/expense-form-dialog";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
+const LEFT_ITEMS = [
   { href: "/", label: "Beranda", icon: Home, keepPeriod: true },
-  { href: "/buckets", label: "Alokasi Pos", icon: Layers, keepPeriod: true },
+  { href: "/buckets", label: "Kantong", icon: Layers, keepPeriod: true },
+] as const;
+
+const RIGHT_ITEMS = [
   {
     href: "/transactions",
-    label: "Transaksi",
-    icon: ReceiptText,
+    label: "Mutasi",
+    icon: ArrowLeftRight,
     keepPeriod: true,
   },
   {
@@ -24,52 +37,103 @@ const NAV_ITEMS = [
 
 type BottomNavProps = {
   activePeriodId?: string;
+  bucketsByPeriod: Record<string, ExpenseBucketOption[]>;
 };
 
-export function BottomNav({ activePeriodId }: BottomNavProps) {
+export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const periodId = searchParams.get("periodId") ?? activePeriodId;
+  const currentBuckets = periodId ? (bucketsByPeriod[periodId] ?? []) : [];
+
+  const renderLink = (item: {
+    href: string;
+    label: string;
+    icon: typeof Home;
+    keepPeriod: boolean;
+  }) => {
+    const Icon = item.icon;
+    const isActive =
+      item.href === "/"
+        ? pathname === "/"
+        : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+    const href =
+      item.keepPeriod && periodId
+        ? `${item.href}?periodId=${encodeURIComponent(periodId)}`
+        : item.href;
+
+    return (
+      <Link
+        key={item.href}
+        href={href}
+        className={cn(
+          "flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-[11px] transition-colors",
+          isActive
+            ? "font-bold text-slate-950"
+            : "font-medium text-slate-400 hover:text-slate-700"
+        )}
+      >
+        <Icon
+          className={cn(
+            "h-5 w-5",
+            isActive ? "stroke-[2.25px]" : "stroke-[1.75px]"
+          )}
+        />
+        <span>{item.label}</span>
+      </Link>
+    );
+  };
+
+  const bucketsHref = periodId
+    ? `/buckets?periodId=${encodeURIComponent(periodId)}`
+    : "/buckets";
 
   return (
     <nav
       aria-label="Navigasi utama"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-800/80 bg-[#050810]/90 backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[480px] border-t border-slate-200/80 bg-white/95 shadow-[0_-4px_16px_rgba(15,23,42,0.05)] backdrop-blur-md"
     >
-      <div className="mx-auto grid h-16 max-w-2xl grid-cols-4 gap-1 px-3 py-1.5 sm:px-6">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+      <div className="grid h-16 grid-cols-5 items-center px-2">
+        {LEFT_ITEMS.map(renderLink)}
 
-          const href =
-            item.keepPeriod && periodId
-              ? `${item.href}?periodId=${encodeURIComponent(periodId)}`
-              : item.href;
-
-          return (
+        {/* Center Raised Floating Action (BRImo / GoPay / DANA style) */}
+        <div className="flex flex-col items-center justify-center">
+          {currentBuckets.length > 0 ? (
+            <ExpenseFormDialog
+              mode="create"
+              buckets={currentBuckets}
+              trigger={
+                <button
+                  type="button"
+                  aria-label="Catat Pengeluaran"
+                  className="group -mt-6 flex flex-col items-center focus:outline-none"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b1120] text-white shadow-lg shadow-slate-900/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+                    <Plus className="h-5 w-5 stroke-[2.5px]" />
+                  </span>
+                  <span className="mt-1 text-[11px] font-bold text-slate-900">
+                    Catat
+                  </span>
+                </button>
+              }
+            />
+          ) : (
             <Link
-              key={item.href}
-              href={href}
-              className={cn(
-                "flex flex-col items-center justify-center gap-1 rounded-xl text-xs transition-colors",
-                isActive
-                  ? "bg-slate-800/90 font-semibold text-white"
-                  : "font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-200"
-              )}
+              href={bucketsHref}
+              className="group -mt-6 flex flex-col items-center"
             >
-              <Icon
-                className={cn(
-                  "h-[18px] w-[18px]",
-                  isActive ? "stroke-[2.25px]" : "stroke-[1.75px]"
-                )}
-              />
-              <span>{item.label}</span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b1120] text-white shadow-lg shadow-slate-900/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+                <Plus className="h-5 w-5 stroke-[2.5px]" />
+              </span>
+              <span className="mt-1 text-[11px] font-bold text-slate-900">
+                Pos Baru
+              </span>
             </Link>
-          );
-        })}
+          )}
+        </div>
+
+        {RIGHT_ITEMS.map(renderLink)}
       </div>
     </nav>
   );

@@ -43,43 +43,42 @@ export function PeriodCard({ period }: PeriodCardProps) {
   const statusBadge =
     period.summary.dayStatus.status === "ACTIVE"
       ? {
-          label: `Aktif • ${period.summary.dayStatus.remainingDays} hari lagi`,
-          className:
-            "border-emerald-500/30 bg-emerald-500/15 text-emerald-300",
+          label: `Aktif | ${period.summary.dayStatus.remainingDays} hari lagi`,
+          className: "border-emerald-200 bg-emerald-50 text-emerald-700",
         }
       : period.summary.dayStatus.status === "UPCOMING"
         ? {
             label: "Akan Datang",
-            className: "border-sky-500/30 bg-sky-500/15 text-sky-300",
+            className: "border-sky-200 bg-sky-50 text-sky-700",
           }
         : {
             label: "Selesai",
-            className: "border-slate-700 bg-slate-800 text-slate-400",
+            className: "border-slate-200 bg-slate-100 text-slate-600",
           };
 
   return (
-    <Card className="transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between gap-3">
+    <Card className="transition-all duration-150 hover:border-slate-300 hover:shadow-md">
+      <CardContent className="p-4">
+        <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate text-base font-bold tracking-tight text-slate-50 sm:text-lg">
+              <h3 className="truncate text-base font-bold tracking-tight text-slate-950">
                 {period.name}
               </h3>
               <Badge
                 variant="outline"
-                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusBadge.className}`}
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusBadge.className}`}
               >
                 {statusBadge.label}
               </Badge>
             </div>
-            <p className="flex items-center gap-1.5 text-xs text-slate-400">
-              <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+            <p className="flex items-center gap-1.5 text-xs text-slate-500">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
               <span>{formatPeriodRangeID(period.startDate, period.endDate)}</span>
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex shrink-0 items-center gap-0.5">
             <PeriodFormDialog
               mode="edit"
               period={{
@@ -95,14 +94,14 @@ export function PeriodCard({ period }: PeriodCardProps) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 rounded-lg text-slate-500 hover:bg-rose-500/15 hover:text-rose-400"
+                  className="h-8 w-8 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                   aria-label="Hapus periode"
                   disabled={isDeleting}
                 >
                   {isDeleting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   )}
                 </Button>
               </AlertDialogTrigger>
@@ -112,8 +111,8 @@ export function PeriodCard({ period }: PeriodCardProps) {
                     Hapus periode &ldquo;{period.name}&rdquo;?
                   </AlertDialogTitle>
                   <AlertDialogDescription>
-                    Seluruh pemasukan ({period.incomeCount}), pos anggaran (
-                    {period.bucketCount}), dan riwayat pengeluaran (
+                    Seluruh pemasukan ({period.incomeCount}), kantong anggaran (
+                    {period.bucketCount}), dan mutasi pengeluaran (
                     {period.expenseCount}) pada periode ini akan terhapus
                     permanen.
                   </AlertDialogDescription>
@@ -133,29 +132,29 @@ export function PeriodCard({ period }: PeriodCardProps) {
         </div>
 
         {errorMsg && (
-          <p className="mt-3 text-xs text-rose-400">{errorMsg}</p>
+          <p className="mt-2.5 text-xs text-rose-600">{errorMsg}</p>
         )}
 
-        <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-slate-800/80 bg-slate-950/70 p-4 sm:grid-cols-3">
+        <div className="mt-3.5 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3">
           <div>
-            <p className="text-xs text-slate-400">Total Pemasukan</p>
-            <p className="mt-0.5 text-sm font-bold text-slate-100 tabular-nums">
+            <p className="text-[11px] text-slate-500">Pemasukan</p>
+            <p className="mt-0.5 text-xs font-bold text-slate-900 tabular-nums">
               {formatIDR(period.summary.totalIncome)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-400">Total Terpakai</p>
-            <p className="mt-0.5 text-sm font-bold text-slate-100 tabular-nums">
+            <p className="text-[11px] text-slate-500">Terpakai</p>
+            <p className="mt-0.5 text-xs font-bold text-slate-900 tabular-nums">
               {formatIDR(period.summary.totalSpentAll)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-400">Sisa Saldo Pos</p>
+            <p className="text-[11px] text-slate-500">Sisa Saldo</p>
             <p
-              className={`mt-0.5 text-sm font-bold tabular-nums ${
+              className={`mt-0.5 text-xs font-bold tabular-nums ${
                 period.summary.totalRemainingBalance < 0
-                  ? "text-rose-400"
-                  : "text-emerald-400"
+                  ? "text-rose-600"
+                  : "text-emerald-700"
               }`}
             >
               {formatIDR(period.summary.totalRemainingBalance)}
@@ -163,18 +162,20 @@ export function PeriodCard({ period }: PeriodCardProps) {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="mt-3.5 flex items-center justify-between gap-2 text-xs text-slate-500">
           <span>
-            {period.bucketCount} pos • {period.expenseCount} pengeluaran
+            {period.bucketCount} kantong
+            <span className="mx-1.5 text-slate-300">|</span>
+            {period.expenseCount} pengeluaran
           </span>
           <Button
             asChild
             variant="outline"
             size="sm"
-            className="h-9 gap-1.5 rounded-xl border-slate-700 bg-slate-900 px-3 text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-white"
+            className="h-8 gap-1 rounded-xl border-slate-200 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
           >
             <Link href={`/?periodId=${encodeURIComponent(period.id)}`}>
-              <span>Buka Beranda</span>
+              <span>Buka</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </Button>

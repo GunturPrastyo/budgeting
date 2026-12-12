@@ -20,7 +20,7 @@ export function RegisterForm() {
   return (
     <form action={formAction} className="space-y-4">
       {state.message && !state.success && (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-300">
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs leading-relaxed text-rose-700">
           {state.message}
         </p>
       )}
@@ -35,9 +35,10 @@ export function RegisterForm() {
           placeholder="Contoh: Budi Santoso"
           required
           disabled={isPending}
+          className="h-10 rounded-xl"
         />
         {state.fieldErrors?.name && (
-          <p className="text-xs text-rose-400">{state.fieldErrors.name[0]}</p>
+          <p className="text-xs text-rose-600">{state.fieldErrors.name[0]}</p>
         )}
       </div>
 
@@ -51,9 +52,10 @@ export function RegisterForm() {
           placeholder="nama@email.com"
           required
           disabled={isPending}
+          className="h-10 rounded-xl"
         />
         {state.fieldErrors?.email && (
-          <p className="text-xs text-rose-400">{state.fieldErrors.email[0]}</p>
+          <p className="text-xs text-rose-600">{state.fieldErrors.email[0]}</p>
         )}
       </div>
 
@@ -67,9 +69,10 @@ export function RegisterForm() {
           placeholder="Minimal 8 karakter"
           required
           disabled={isPending}
+          className="h-10 rounded-xl"
         />
         {state.fieldErrors?.password && (
-          <p className="text-xs text-rose-400">
+          <p className="text-xs text-rose-600">
             {state.fieldErrors.password[0]}
           </p>
         )}
@@ -85,9 +88,10 @@ export function RegisterForm() {
           placeholder="Ulangi kata sandi"
           required
           disabled={isPending}
+          className="h-10 rounded-xl"
         />
         {state.fieldErrors?.confirmPassword && (
-          <p className="text-xs text-rose-400">
+          <p className="text-xs text-rose-600">
             {state.fieldErrors.confirmPassword[0]}
           </p>
         )}
@@ -95,7 +99,7 @@ export function RegisterForm() {
 
       <Button
         type="submit"
-        className="h-10 w-full gap-2 rounded-xl font-semibold"
+        className="h-11 w-full gap-2 rounded-xl font-semibold"
         disabled={isPending}
       >
         {isPending ? (
@@ -106,11 +110,11 @@ export function RegisterForm() {
         <span>Buat Akun</span>
       </Button>
 
-      <p className="text-center text-xs text-slate-400">
+      <p className="text-center text-xs text-slate-500">
         Sudah punya akun?{" "}
         <Link
           href="/login"
-          className="font-semibold text-sky-400 underline-offset-4 hover:text-sky-300 hover:underline"
+          className="font-semibold text-slate-950 underline-offset-4 hover:underline"
         >
           Masuk di sini
         </Link>

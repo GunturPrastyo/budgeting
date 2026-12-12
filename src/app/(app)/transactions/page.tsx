@@ -12,7 +12,7 @@ import { listPeriodExpenses } from "@/services/expense.service";
 import { getPeriodDashboardData } from "@/services/period.service";
 
 export const metadata: Metadata = {
-  title: "Riwayat Transaksi",
+  title: "Mutasi Transaksi",
 };
 
 type TransactionsPageProps = {
@@ -56,14 +56,15 @@ export default async function TransactionsPage({
   const isFiltered = Boolean(bucketId || (q && q.trim()));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
-            Riwayat Transaksi
+          <h1 className="text-xl font-bold tracking-tight text-slate-950">
+            Mutasi Transaksi
           </h1>
-          <p className="text-sm text-slate-400">
-            {activePeriod.name} •{" "}
+          <p className="text-xs text-slate-500">
+            {activePeriod.name}
+            <span className="mx-1.5 text-slate-300">|</span>
             {formatPeriodRangeID(activePeriod.startDate, activePeriod.endDate)}
           </p>
         </div>
@@ -74,8 +75,8 @@ export default async function TransactionsPage({
           defaultBucketId={bucketId}
           trigger={
             <Button
-              size="default"
-              className="h-10 gap-1.5 rounded-xl font-semibold"
+              size="sm"
+              className="h-9 gap-1.5 rounded-xl font-semibold"
               disabled={bucketOptions.length === 0}
             >
               <Plus className="h-4 w-4" />
@@ -87,16 +88,16 @@ export default async function TransactionsPage({
 
       {/* Filter Summary */}
       <Card>
-        <CardContent className="flex items-center justify-between gap-3 p-5">
+        <CardContent className="flex items-center justify-between gap-3 p-4">
           <div>
-            <p className="text-xs font-medium text-slate-400">
+            <p className="text-xs font-medium text-slate-500">
               {isFiltered ? "Total Hasil Filter" : "Total Pengeluaran Periode"}
             </p>
-            <p className="mt-1 text-xl font-bold tracking-tight text-slate-50 tabular-nums">
+            <p className="mt-0.5 text-lg font-bold tracking-tight text-slate-950 tabular-nums">
               {formatIDR(filteredTotal)}
             </p>
           </div>
-          <span className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-200 tabular-nums">
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 tabular-nums">
             {expenses.length} transaksi
           </span>
         </CardContent>
@@ -122,12 +123,12 @@ export default async function TransactionsPage({
         emptyTitle={
           isFiltered
             ? "Tidak ada pengeluaran yang cocok"
-            : "Belum ada pengeluaran pada periode ini"
+            : "Belum ada mutasi pada periode ini"
         }
         emptyDescription={
           isFiltered
-            ? "Coba ubah kata kunci pencarian atau pilih pos anggaran lainnya."
-            : "Catat pengeluaran Anda agar sisa saldo setiap pos selalu terpantau."
+            ? "Coba ubah kata kunci pencarian atau pilih kantong anggaran lainnya."
+            : "Catat pengeluaran Anda agar sisa saldo setiap kantong selalu terpantau."
         }
       />
     </div>

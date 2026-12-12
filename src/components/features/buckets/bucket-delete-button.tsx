@@ -64,7 +64,7 @@ export function BucketDeleteButton({
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 rounded-lg text-slate-400 hover:bg-rose-500/15 hover:text-rose-400"
+              className="h-8 w-8 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"
               aria-label={`Hapus pos ${bucketName}`}
               disabled={isDeleting}
             >
@@ -78,7 +78,7 @@ export function BucketDeleteButton({
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5 rounded-xl border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 hover:text-rose-200"
+              className="gap-1.5 rounded-xl border-rose-200 bg-rose-50/70 text-rose-600 hover:bg-rose-100 hover:text-rose-700"
               disabled={isDeleting}
             >
               {isDeleting ? (
@@ -112,7 +112,7 @@ export function BucketDeleteButton({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      {errorMsg && <p className="mt-1 text-xs text-rose-400">{errorMsg}</p>}
+      {errorMsg && <p className="mt-1 text-xs text-rose-600">{errorMsg}</p>}
     </div>
   );
 }

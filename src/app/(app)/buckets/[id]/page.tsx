@@ -15,7 +15,7 @@ import { requireSessionUser } from "@/lib/session";
 import { getBucketDetail } from "@/services/bucket.service";
 
 export const metadata: Metadata = {
-  title: "Detail Pos Anggaran",
+  title: "Detail Kantong",
 };
 
 type BucketDetailPageProps = {
@@ -37,27 +37,34 @@ export default async function BucketDetailPage({
   const clampedPercent = Math.min(100, Math.max(0, bucket.usagePercent));
   const isWarning = !bucket.isOverBudget && bucket.usagePercent >= 80;
   const barColor = bucket.isOverBudget
-    ? "#fb7185"
+    ? "#e11d48"
     : isWarning
-      ? "#fbbf24"
+      ? "#d97706"
       : bucket.color;
 
+  const PocketIcon =
+    bucket.type === "SAVING"
+      ? PiggyBank
+      : bucket.isDailyFood
+        ? Utensils
+        : Wallet;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Button
           asChild
           variant="ghost"
           size="sm"
-          className="-ml-2 gap-1.5 rounded-xl px-2.5 text-slate-400 hover:bg-slate-900 hover:text-slate-100"
+          className="-ml-2 gap-1.5 rounded-xl px-2.5 text-slate-600 hover:bg-slate-200/60 hover:text-slate-950"
         >
           <Link href={`/buckets?periodId=${encodeURIComponent(period.id)}`}>
             <ArrowLeft className="h-4 w-4" />
-            <span>Kembali ke Alokasi Pos</span>
+            <span>Kembali</span>
           </Link>
         </Button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <BucketFormDialog
             mode="edit"
             periodId={period.id}
@@ -81,75 +88,65 @@ export default async function BucketDetailPage({
 
       {/* Bucket Summary Card */}
       <Card>
-        <CardContent className="space-y-5 p-5 sm:p-6">
-          <div className="flex items-start gap-3.5">
+        <CardContent className="space-y-4 p-5">
+          <div className="flex items-start gap-3">
             <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800/80"
-              style={{ backgroundColor: `${bucket.color}22` }}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
+              style={{
+                backgroundColor: `${bucket.color}16`,
+                color: bucket.color,
+              }}
             >
-              <span
-                className="h-4 w-4 rounded-full"
-                style={{ backgroundColor: bucket.color }}
-              />
+              <PocketIcon className="h-5 w-5" />
             </span>
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
+                <h1 className="text-lg font-bold tracking-tight text-slate-950">
                   {bucket.name}
                 </h1>
                 <Badge
                   variant="outline"
                   className={
                     bucket.type === "SAVING"
-                      ? "gap-1 rounded-full border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300"
+                      ? "rounded-full border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
                       : bucket.isDailyFood
-                        ? "gap-1 rounded-full border-sky-500/30 bg-sky-500/15 px-2.5 py-0.5 text-xs font-medium text-sky-300"
-                        : "gap-1 rounded-full border-slate-700 bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300"
+                        ? "rounded-full border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700"
+                        : "rounded-full border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700"
                   }
                 >
-                  {bucket.type === "SAVING" ? (
-                    <>
-                      <PiggyBank className="h-3 w-3" />
-                      <span>Pos Tabungan</span>
-                    </>
-                  ) : bucket.isDailyFood ? (
-                    <>
-                      <Utensils className="h-3 w-3" />
-                      <span>Pos Harian</span>
-                    </>
-                  ) : (
-                    <>
-                      <Wallet className="h-3 w-3" />
-                      <span>Pos Belanja</span>
-                    </>
-                  )}
+                  {bucket.type === "SAVING"
+                    ? "Tabungan"
+                    : bucket.isDailyFood
+                      ? "Harian"
+                      : "Pos Belanja"}
                 </Badge>
               </div>
-              <p className="text-sm text-slate-400">
-                {period.name} •{" "}
+              <p className="text-xs text-slate-500">
+                {period.name}
+                <span className="mx-1.5 text-slate-300">|</span>
                 {formatPeriodRangeID(period.startDate, period.endDate)}
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800/80 bg-slate-950/70 p-4 sm:p-5">
-            <p className="text-xs font-medium text-slate-400">Sisa Saldo Pos</p>
+          <div className="rounded-2xl bg-slate-50 p-4">
+            <p className="text-xs font-medium text-slate-500">Sisa Saldo</p>
             <p
-              className={`mt-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${
+              className={`mt-1 text-2xl font-bold tracking-tight tabular-nums ${
                 bucket.isOverBudget
-                  ? "text-rose-400"
+                  ? "text-rose-600"
                   : isWarning
-                    ? "text-amber-400"
+                    ? "text-amber-700"
                     : bucket.type === "SAVING"
-                      ? "text-emerald-400"
-                      : "text-slate-50"
+                      ? "text-emerald-700"
+                      : "text-slate-950"
               }`}
             >
               {formatIDR(bucket.remainingBalance)}
             </p>
 
-            <div className="mt-4 space-y-2">
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-3.5 space-y-2">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -159,17 +156,17 @@ export default async function BucketDetailPage({
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
                 <span>
                   Terpakai{" "}
-                  <strong className="font-semibold text-slate-200">
+                  <strong className="font-semibold text-slate-800">
                     {formatIDR(bucket.spentAmount)}
                   </strong>{" "}
                   ({bucket.usagePercent}%)
                 </span>
                 <span>
                   Alokasi{" "}
-                  <strong className="font-semibold text-slate-200">
+                  <strong className="font-semibold text-slate-800">
                     {formatIDR(bucket.allocatedAmount)}
                   </strong>
                 </span>
@@ -177,7 +174,7 @@ export default async function BucketDetailPage({
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 pt-0.5">
             {bucket.isDailyFood ? (
               <RealtimeDailyAllowance
                 remainingBalance={bucket.remainingBalance}
@@ -187,8 +184,8 @@ export default async function BucketDetailPage({
                 periodEndIso={period.endDate.toISOString()}
               />
             ) : (
-              <p className="text-xs text-slate-400 sm:text-sm">
-                {bucket.expenseCount} catatan transaksi di pos ini
+              <p className="text-xs text-slate-500">
+                {bucket.expenseCount} catatan transaksi di kantong ini
               </p>
             )}
 
@@ -197,9 +194,9 @@ export default async function BucketDetailPage({
               buckets={siblingBuckets}
               defaultBucketId={bucket.id}
               trigger={
-                <Button size="default" className="h-10 gap-1.5 rounded-xl font-semibold">
+                <Button size="default" className="h-11 w-full gap-1.5 rounded-xl font-semibold">
                   <Plus className="h-4 w-4" />
-                  <span>Catat Pengeluaran</span>
+                  <span>Catat Pengeluaran di {bucket.name}</span>
                 </Button>
               }
             />
@@ -208,12 +205,12 @@ export default async function BucketDetailPage({
       </Card>
 
       {/* Itemized Expenses for this Bucket */}
-      <section className="space-y-3.5">
-        <div className="flex items-center gap-2">
-          <h2 className="text-base font-bold tracking-tight text-slate-50 sm:text-lg">
-            Riwayat Pengeluaran
+      <section className="space-y-3">
+        <div className="flex items-center gap-2 px-0.5">
+          <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
+            Riwayat Mutasi
           </h2>
-          <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-200 tabular-nums">
+          <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
             {expenses.length}
           </span>
         </div>
@@ -224,7 +221,7 @@ export default async function BucketDetailPage({
           showBucketBadge={false}
           defaultBucketId={bucket.id}
           emptyTitle={`Belum ada pengeluaran di ${bucket.name}`}
-          emptyDescription="Catat transaksi pertama di pos ini untuk melihat sisa saldo berkurang otomatis."
+          emptyDescription="Catat transaksi pertama di kantong ini untuk melihat sisa saldo berkurang otomatis."
         />
       </section>
     </div>

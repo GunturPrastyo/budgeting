@@ -128,7 +128,7 @@ export function BucketFormDialog({
           )}
 
           {state.message && !state.success && (
-            <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
               {state.message}
             </p>
           )}
@@ -144,13 +144,13 @@ export function BucketFormDialog({
               disabled={isPending}
             />
             {type === "SPENDING" && (
-              <p className="text-xs text-slate-400">
-                Tips: Beri nama <strong className="text-sky-300">Uang Makan</strong>{" "}
+              <p className="text-xs text-slate-500">
+                Tips: Beri nama <strong className="text-sky-700">Uang Makan</strong>{" "}
                 untuk pos yang dihitung ke Jatah Makan Harian &amp; sisa hari.
               </p>
             )}
             {state.fieldErrors?.name && (
-              <p className="text-xs text-rose-400">{state.fieldErrors.name[0]}</p>
+              <p className="text-xs text-rose-600">{state.fieldErrors.name[0]}</p>
             )}
           </div>
 
@@ -188,7 +188,7 @@ export function BucketFormDialog({
               disabled={isPending}
             />
             {state.fieldErrors?.allocatedAmount && (
-              <p className="text-xs text-rose-400">
+              <p className="text-xs text-rose-600">
                 {state.fieldErrors.allocatedAmount[0]}
               </p>
             )}
@@ -211,7 +211,7 @@ export function BucketFormDialog({
                     title={preset.label}
                     className={`flex h-8 w-8 items-center justify-center rounded-full border-2 transition-transform ${
                       isSelected
-                        ? "scale-110 border-white ring-2 ring-slate-400"
+                        ? "scale-110 border-slate-950 ring-2 ring-slate-300"
                         : "border-transparent hover:scale-105"
                     }`}
                     style={{ backgroundColor: preset.value }}

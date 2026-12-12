@@ -45,12 +45,12 @@ export function TransactionFilters({
     <div className="space-y-3">
       <form onSubmit={handleSubmit} className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari deskripsi pengeluaran (misal: ayam geprek)..."
-            className="h-10 rounded-xl border-slate-800 bg-slate-900/90 pr-8 pl-9 text-sm text-slate-100 placeholder:text-slate-500"
+            placeholder="Cari mutasi (misal: ayam geprek)..."
+            className="h-10 rounded-xl border-slate-200 bg-white pr-8 pl-9 text-sm text-slate-900 placeholder:text-slate-400"
           />
           {query && (
             <button
@@ -60,7 +60,7 @@ export function TransactionFilters({
                 navigateWithFilters(selectedBucketId, "");
               }}
               aria-label="Hapus pencarian"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-100"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-700"
             >
               <X className="h-4 w-4" />
             </button>
@@ -70,7 +70,7 @@ export function TransactionFilters({
           type="submit"
           variant="outline"
           size="sm"
-          className="h-10 rounded-xl border-slate-800 bg-slate-900 px-4 text-slate-200 hover:bg-slate-800 hover:text-white"
+          className="h-10 rounded-xl border-slate-200 bg-white px-4 text-slate-700 hover:bg-slate-50"
         >
           Cari
         </Button>
@@ -83,11 +83,11 @@ export function TransactionFilters({
             onClick={() => navigateWithFilters(undefined, query)}
             className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
               !selectedBucketId
-                ? "border-slate-100 bg-slate-100 font-semibold text-slate-950"
-                : "border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+                ? "border-[#0b1120] bg-[#0b1120] font-semibold text-white"
+                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
             }`}
           >
-            Semua Pos
+            Semua Kantong
           </button>
 
           {buckets.map((bucket) => {
@@ -99,8 +99,8 @@ export function TransactionFilters({
                 onClick={() => navigateWithFilters(bucket.id, query)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? "border-slate-100 bg-slate-100 font-semibold text-slate-950"
-                    : "border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+                    ? "border-[#0b1120] bg-[#0b1120] font-semibold text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
                 <span

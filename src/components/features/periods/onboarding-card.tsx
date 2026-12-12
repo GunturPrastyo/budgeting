@@ -38,24 +38,24 @@ export function OnboardingCard() {
   return (
     <Card>
       <CardHeader className="space-y-2 pb-4">
-        <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-300">
-          <Sparkles className="h-3.5 w-3.5" />
+        <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0b1120] px-3 py-1 text-xs font-medium text-white">
+          <Sparkles className="h-3.5 w-3.5 text-sky-400" />
           <span>Langkah Pertama</span>
         </div>
-        <CardTitle className="text-xl tracking-tight text-slate-50">
+        <CardTitle className="text-xl tracking-tight text-slate-950">
           Mulai Periode Anggaran Pertama Anda
         </CardTitle>
-        <CardDescription className="text-sm leading-relaxed text-slate-400">
-          Atur pemasukan bulanan, tentukan sendiri pos belanja sesuai kebutuhan
-          Anda, sisihkan tabungan di Pos Nabung, lalu pantau jatah makan harian
-          secara real-time.
+        <CardDescription className="text-sm leading-relaxed text-slate-500">
+          Atur pemasukan bulanan, tentukan sendiri kantong belanja sesuai
+          kebutuhan Anda, sisihkan tabungan di Pos Nabung, lalu pantau jatah
+          makan harian secara real-time.
         </CardDescription>
       </CardHeader>
 
       <CardContent>
         <form action={formAction} className="space-y-4">
           {state.message && !state.success && (
-            <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
               {state.message}
             </p>
           )}
@@ -71,7 +71,7 @@ export function OnboardingCard() {
               disabled={isPending}
             />
             {state.fieldErrors?.name && (
-              <p className="text-xs text-rose-400">{state.fieldErrors.name[0]}</p>
+              <p className="text-xs text-rose-600">{state.fieldErrors.name[0]}</p>
             )}
           </div>
 
@@ -112,26 +112,26 @@ export function OnboardingCard() {
               placeholder="5.000.000"
               disabled={isPending}
             />
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Anda selalu bisa menambah pemasukan lain seperti freelance atau
               bonus nanti.
             </p>
             {state.fieldErrors?.initialIncomeAmount && (
-              <p className="text-xs text-rose-400">
+              <p className="text-xs text-rose-600">
                 {state.fieldErrors.initialIncomeAmount[0]}
               </p>
             )}
           </div>
 
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs leading-relaxed text-slate-300">
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
             <input
               type="checkbox"
               checked={useStarterBuckets}
               onChange={(e) => setUseStarterBuckets(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-600 accent-slate-100"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-slate-900"
             />
             <span>
-              <strong className="block text-slate-100">
+              <strong className="block text-slate-900">
                 Siapkan Pos Tabungan (&ldquo;Nabung&rdquo;) otomatis
               </strong>
               Otomatis sisihkan pos Nabung (25% dari pemasukan awal, bisa diubah

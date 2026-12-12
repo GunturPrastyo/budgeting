@@ -50,16 +50,23 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
     : "/";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#050810]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-md">
+      <div className="flex h-16 items-center justify-between gap-2 px-4">
         <Link
           href={homeHref}
-          className="flex items-center gap-2.5 text-slate-50 transition-opacity hover:opacity-85"
+          className="flex items-center gap-2.5 text-slate-950 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 text-white shadow-xs">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b1120] text-white shadow-xs">
             <Wallet className="h-4 w-4" />
           </span>
-          <span className="text-base font-bold tracking-tight">AlokasiPos</span>
+          <div className="leading-tight">
+            <span className="block text-[15px] font-bold tracking-tight text-slate-950">
+              AlokasiPos
+            </span>
+            <span className="block text-[11px] font-medium text-slate-500">
+              Halo, {user.name.split(" ")[0]}
+            </span>
+          </div>
         </Link>
 
         <div className="flex items-center gap-2">
@@ -69,40 +76,40 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-9 max-w-[180px] gap-1.5 rounded-xl border-slate-800 bg-slate-900/90 px-3 text-xs font-medium text-slate-100 hover:bg-slate-800 hover:text-white sm:max-w-[220px] sm:text-sm"
+                  className="h-9 max-w-[155px] gap-1.5 rounded-full border-slate-200 bg-slate-100/80 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-200/70"
                 >
-                  <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-500" />
                   <span className="truncate">{currentPeriod.name}</span>
-                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-60 rounded-xl border-slate-800 bg-slate-900 text-slate-100"
+                className="w-56 rounded-2xl border-slate-200 bg-white text-slate-900 shadow-lg"
               >
-                <DropdownMenuLabel className="text-xs font-medium text-slate-400">
+                <DropdownMenuLabel className="text-xs font-medium text-slate-500">
                   Pilih Periode Anggaran
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-slate-800" />
+                <DropdownMenuSeparator />
                 {periods.map((period) => (
                   <DropdownMenuItem
                     key={period.id}
                     onClick={() => handleSelectPeriod(period.id)}
                     className={
                       period.id === currentPeriod.id
-                        ? "bg-slate-800 font-semibold text-white"
-                        : "text-slate-300 focus:bg-slate-800/80 focus:text-white"
+                        ? "bg-slate-100 font-semibold text-slate-950"
+                        : ""
                     }
                   >
                     <span className="truncate">{period.name}</span>
                   </DropdownMenuItem>
                 ))}
-                <DropdownMenuSeparator className="bg-slate-800" />
-                <DropdownMenuItem
-                  asChild
-                  className="text-sky-400 focus:bg-slate-800/80 focus:text-sky-300"
-                >
-                  <Link href="/periods" className="font-medium">
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link
+                    href="/periods"
+                    className="font-medium text-sky-600 focus:text-sky-700"
+                  >
                     Kelola semua periode
                   </Link>
                 </DropdownMenuItem>
@@ -115,7 +122,7 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="h-9 w-9 rounded-full border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200/80"
                 aria-label="Menu akun"
               >
                 <User className="h-4 w-4" />
@@ -123,25 +130,22 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-60 rounded-xl border-slate-800 bg-slate-900 text-slate-100"
+              className="w-56 rounded-2xl border-slate-200 bg-white text-slate-900 shadow-lg"
             >
               <DropdownMenuLabel className="space-y-0.5 py-2">
-                <p className="truncate text-sm font-semibold text-slate-50">
+                <p className="truncate text-sm font-semibold text-slate-950">
                   {user.name}
                 </p>
-                <p className="truncate text-xs font-normal text-slate-400">
+                <p className="truncate text-xs font-normal text-slate-500">
                   {user.email}
                 </p>
               </DropdownMenuLabel>
-              <DropdownMenuSeparator className="bg-slate-800" />
-              <DropdownMenuItem
-                asChild
-                className="focus:bg-rose-500/10 focus:text-rose-300"
-              >
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
                 <form action={logoutAction} className="w-full">
                   <button
                     type="submit"
-                    className="flex w-full items-center gap-2 text-left text-sm font-medium text-rose-400"
+                    className="flex w-full items-center gap-2 text-left text-sm font-medium text-rose-600"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Keluar dari akun</span>

@@ -24,8 +24,10 @@ export default function RegisterPage() {
       {showDbHint && <DbSetupBanner />}
       <Card>
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg text-slate-50">Buat Akun Baru</CardTitle>
-          <CardDescription className="text-sm text-slate-400">
+          <CardTitle className="text-lg text-slate-950">
+            Buat Akun Baru
+          </CardTitle>
+          <CardDescription className="text-xs text-slate-500">
             Mulai atur anggaran dengan metode amplop dalam hitungan menit.
           </CardDescription>
         </CardHeader>

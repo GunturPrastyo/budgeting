@@ -22,13 +22,13 @@ export default function AppError({
       {isDbError && <DbSetupBanner />}
       <Card>
         <CardContent className="flex flex-col items-center p-6 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <h2 className="text-base font-semibold text-slate-50">
+          <h2 className="text-base font-bold text-slate-950">
             Gagal Memuat Data
           </h2>
-          <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-slate-400">
+          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-500">
             Terjadi kendala saat mengambil data anggaran Anda. Pastikan koneksi
             database aktif lalu coba muat ulang.
           </p>

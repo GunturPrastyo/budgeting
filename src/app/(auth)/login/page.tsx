@@ -24,9 +24,9 @@ export default function LoginPage() {
       {showDbHint && <DbSetupBanner />}
       <Card>
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg text-slate-50">Masuk ke Akun</CardTitle>
-          <CardDescription className="text-sm text-slate-400">
-            Kelola pemasukan dan alokasi pos bulanan Anda.
+          <CardTitle className="text-lg text-slate-950">Masuk ke Akun</CardTitle>
+          <CardDescription className="text-xs text-slate-500">
+            Kelola pemasukan dan kantong anggaran bulanan Anda.
           </CardDescription>
         </CardHeader>
         <CardContent>

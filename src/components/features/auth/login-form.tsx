@@ -20,7 +20,7 @@ export function LoginForm() {
   return (
     <form action={formAction} className="space-y-4">
       {state.message && !state.success && (
-        <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-300">
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs leading-relaxed text-rose-700">
           {state.message}
         </p>
       )}
@@ -35,9 +35,10 @@ export function LoginForm() {
           placeholder="nama@email.com"
           required
           disabled={isPending}
+          className="h-10 rounded-xl"
         />
         {state.fieldErrors?.email && (
-          <p className="text-xs text-rose-400">{state.fieldErrors.email[0]}</p>
+          <p className="text-xs text-rose-600">{state.fieldErrors.email[0]}</p>
         )}
       </div>
 
@@ -48,12 +49,13 @@ export function LoginForm() {
           name="password"
           type="password"
           autoComplete="current-password"
-          placeholder="••••••••"
+          placeholder="Masukkan kata sandi"
           required
           disabled={isPending}
+          className="h-10 rounded-xl"
         />
         {state.fieldErrors?.password && (
-          <p className="text-xs text-rose-400">
+          <p className="text-xs text-rose-600">
             {state.fieldErrors.password[0]}
           </p>
         )}
@@ -61,7 +63,7 @@ export function LoginForm() {
 
       <Button
         type="submit"
-        className="h-10 w-full gap-2 rounded-xl font-semibold"
+        className="h-11 w-full gap-2 rounded-xl font-semibold"
         disabled={isPending}
       >
         {isPending ? (
@@ -72,11 +74,11 @@ export function LoginForm() {
         <span>Masuk</span>
       </Button>
 
-      <p className="text-center text-xs text-slate-400">
+      <p className="text-center text-xs text-slate-500">
         Belum punya akun?{" "}
         <Link
           href="/register"
-          className="font-semibold text-sky-400 underline-offset-4 hover:text-sky-300 hover:underline"
+          className="font-semibold text-slate-950 underline-offset-4 hover:underline"
         >
           Daftar sekarang
         </Link>

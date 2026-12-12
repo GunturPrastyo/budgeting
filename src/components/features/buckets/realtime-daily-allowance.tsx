@@ -35,20 +35,21 @@ export function RealtimeDailyAllowance({
 
   if (remainingDays <= 0) {
     return (
-      <p className="text-xs text-slate-400 sm:text-sm">
+      <p className="text-xs text-slate-500">
         Periode berakhir pada {formatDateID(endDate)}
       </p>
     );
   }
 
   return (
-    <p className="text-xs text-slate-300 sm:text-sm">
+    <p className="text-xs text-slate-600">
       Jatah makan harian:{" "}
-      <strong className="font-semibold text-sky-300 tabular-nums">
-        {formatIDR(safeDailyAllowance)} / hari
-      </strong>{" "}
-      <span className="text-slate-400">
-        ({remainingDays} hari lagi s/d {formatDateID(endDate)})
+      <strong className="font-bold text-sky-700 tabular-nums">
+        {formatIDR(safeDailyAllowance)}/hari
+      </strong>
+      <span className="mx-1.5 text-slate-300">|</span>
+      <span className="text-slate-500">
+        {remainingDays} hari lagi s/d {formatDateID(endDate)}
       </span>
     </p>
   );
