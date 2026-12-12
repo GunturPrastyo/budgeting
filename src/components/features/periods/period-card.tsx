@@ -58,8 +58,12 @@ export function PeriodCard({ period }: PeriodCardProps) {
           };
 
   return (
-    <Card className="transition-all duration-150 hover:border-slate-300 hover:shadow-md">
-      <CardContent className="p-4">
+    <Card className="bg-linear-to-br from-slate-100/80 via-white to-white transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-slate-300/25"
+      />
+      <CardContent className="relative p-4">
         <div className="flex flex-col gap-2">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">

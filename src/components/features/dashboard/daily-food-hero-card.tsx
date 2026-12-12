@@ -109,7 +109,23 @@ export function DailyFoodHeroCard({
         : "Periode selesai";
 
   return (
-    <section className="rounded-3xl bg-[#0b1120] p-5 text-white shadow-lg shadow-slate-900/15 sm:p-6">
+    <section className="relative isolate overflow-hidden rounded-3xl bg-[#0b1120] p-5 text-white shadow-lg shadow-slate-900/15 sm:p-6">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -z-10 -top-16 -right-12 h-48 w-48 rounded-full bg-sky-500/20 blur-2xl"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -z-10 -bottom-20 -left-12 h-48 w-48 rounded-full bg-indigo-500/20 blur-2xl"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -z-10 top-8 right-6 h-24 w-24 rounded-full border border-white/5"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -z-10 top-3 right-1 h-36 w-36 rounded-full border border-white/5"
+      />
       {/* Top Wallet Header */}
       <div className="flex flex-col gap-2.5">
         <div className="space-y-1">

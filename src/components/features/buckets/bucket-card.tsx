@@ -63,15 +63,30 @@ export function BucketCard({
 
   return (
     <Link href={`/buckets/${bucket.id}`} className="group block">
-      <Card className="transition-all duration-150 group-hover:border-slate-300 group-hover:shadow-md">
-        <CardContent className="p-4">
+      <Card
+        className="transition-all duration-150 group-hover:-translate-y-0.5 group-hover:shadow-lg"
+        style={{
+          backgroundImage: `linear-gradient(135deg, ${bucket.color}1a 0%, #ffffff 58%)`,
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full"
+          style={{ backgroundColor: `${bucket.color}14` }}
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-6 -right-4 h-14 w-14 rounded-full"
+          style={{ backgroundColor: `${bucket.color}0d` }}
+        />
+        <CardContent className="relative p-4">
           <div className="flex flex-col gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white"
                 style={{
-                  backgroundColor: `${bucket.color}16`,
-                  color: bucket.color,
+                  backgroundColor: bucket.color,
+                  boxShadow: `0 8px 16px -8px ${bucket.color}`,
                 }}
                 aria-hidden="true"
               >
@@ -140,7 +155,7 @@ export function BucketCard({
           </div>
 
           <div className="mt-3.5 space-y-2">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.06]">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{

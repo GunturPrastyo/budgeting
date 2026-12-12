@@ -89,10 +89,10 @@ export function ExpenseList({
     >
       <div className="flex min-w-0 items-center gap-3">
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
           style={{
-            backgroundColor: `${expense.bucket.color}16`,
-            color: expense.bucket.color,
+            backgroundColor: expense.bucket.color,
+            boxShadow: `0 6px 12px -6px ${expense.bucket.color}`,
           }}
           aria-hidden="true"
         >

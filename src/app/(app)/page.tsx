@@ -104,8 +104,12 @@ export default async function DashboardPage({
       />
 
       {/* Ringkasan Alokasi Pemasukan */}
-      <Card>
-        <CardContent className="p-4">
+      <Card className="bg-linear-to-br from-sky-50 via-white to-indigo-50/60">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-sky-200/30"
+        />
+        <CardContent className="relative p-4">
           <div className="flex flex-col gap-3">
             <div>
               <p className="text-xs font-medium text-slate-500">

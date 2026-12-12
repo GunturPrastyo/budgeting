@@ -75,7 +75,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
           >
             <div className="flex min-w-0 items-center gap-3">
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-[0_6px_12px_-6px_rgba(16,185,129,0.8)]"
                 aria-hidden="true"
               >
                 <ArrowDownLeft className="h-4 w-4 stroke-[2.25px]" />

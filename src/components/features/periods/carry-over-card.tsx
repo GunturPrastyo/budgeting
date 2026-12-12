@@ -9,8 +9,12 @@ type CarryOverCardProps = {
 
 export function CarryOverCard({ carryIn }: CarryOverCardProps) {
   return (
-    <Card>
-      <CardContent className="space-y-3.5 p-4">
+    <Card className="bg-linear-to-br from-emerald-50 via-white to-sky-50/70">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-emerald-200/30"
+      />
+      <CardContent className="relative space-y-3.5 p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-0.5">
             <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
