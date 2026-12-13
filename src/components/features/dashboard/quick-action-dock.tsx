@@ -29,9 +29,17 @@ export function QuickActionDock({
 
   return (
     <section
-      aria-label="Menu cepat"
-      className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_4px_14px_rgba(15,23,42,0.04)]"
+      aria-label="Aksi Cepat"
+      className="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.14)]"
     >
+      <div className="mb-3 flex items-center justify-between gap-2 px-0.5">
+        <h2 className="text-[13px] font-bold tracking-tight text-slate-950">
+          Aksi Cepat
+        </h2>
+        <span className="text-[11px] font-medium text-slate-400">
+          Pintasan transaksi
+        </span>
+      </div>
       <div className="grid grid-cols-4 gap-2 text-center">
         {/* 1. Catat Pengeluaran */}
         <ExpenseFormDialog
