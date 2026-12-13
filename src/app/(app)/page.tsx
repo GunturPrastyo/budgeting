@@ -68,12 +68,12 @@ export default async function DashboardPage({
         ? "Seluruh Dana Teralokasi"
         : "Dana Siap Dialokasikan";
 
-  const unallocatedValueClass =
+  const unallocatedCardClass =
     summary.unallocatedIncome < 0
-      ? "text-rose-600"
+      ? "border-rose-600 bg-rose-600 text-white"
       : summary.unallocatedIncome === 0 && summary.totalAvailable > 0
-        ? "text-emerald-600"
-        : "text-sky-600";
+        ? "border-emerald-600 bg-emerald-600 text-white"
+        : "border-sky-600 bg-sky-600 text-white";
 
   return (
     <div className="space-y-5">
@@ -102,45 +102,39 @@ export default async function DashboardPage({
       />
 
       {/* Ringkasan Alokasi Pemasukan */}
-      <Card className="bg-linear-to-br from-sky-50 via-white to-indigo-50/60">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-sky-200/30"
-        />
-        <CardContent className="relative p-4">
+      <Card className={unallocatedCardClass}>
+        <CardContent className="p-4">
           <div className="flex flex-col gap-3">
             <div>
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-white/80">
                 {unallocatedLabel}
               </p>
-              <p
-                className={`mt-0.5 text-lg font-bold tracking-tight tabular-nums ${unallocatedValueClass}`}
-              >
+              <p className="mt-0.5 text-lg font-bold tracking-tight text-white tabular-nums">
                 {formatIDR(Math.abs(summary.unallocatedIncome))}
               </p>
             </div>
             <Link
               href={`/buckets${periodQuery}`}
-              className="self-end rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200/80"
+              className="self-end rounded-full bg-white/20 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/30"
             >
               Atur
             </Link>
           </div>
 
-          <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
+          <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-white/15 pt-3">
             <div>
-              <p className="text-[11px] font-medium text-slate-400">
+              <p className="text-[11px] font-medium text-white/75">
                 Total Dana
               </p>
-              <p className="mt-0.5 text-sm font-bold text-slate-900 tabular-nums">
+              <p className="mt-0.5 text-sm font-bold text-white tabular-nums">
                 {formatIDR(summary.totalAvailable)}
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-medium text-slate-400">
+              <p className="text-[11px] font-medium text-white/75">
                 Sudah Dialokasikan
               </p>
-              <p className="mt-0.5 text-sm font-bold text-slate-900 tabular-nums">
+              <p className="mt-0.5 text-sm font-bold text-white tabular-nums">
                 {formatIDR(summary.totalAllocated)}
               </p>
             </div>
