@@ -88,11 +88,8 @@ export default async function BucketDetailPage({
         <CardContent className="space-y-4 p-5">
           <div className="flex items-start gap-3">
             <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-              style={{
-                backgroundColor: `${bucket.color}16`,
-                color: bucket.color,
-              }}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white"
+              style={{ backgroundColor: bucket.color }}
             >
               <BucketIcon
                 icon={bucket.icon}
