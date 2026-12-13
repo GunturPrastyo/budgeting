@@ -70,10 +70,10 @@ export default async function DashboardPage({
 
   const unallocatedCardClass =
     summary.unallocatedIncome < 0
-      ? "border-rose-600 bg-rose-600 text-white"
+      ? "border-rose-800 bg-rose-800 text-white"
       : summary.unallocatedIncome === 0 && summary.totalAvailable > 0
-        ? "border-emerald-600 bg-emerald-600 text-white"
-        : "border-sky-600 bg-sky-600 text-white";
+        ? "border-emerald-800 bg-emerald-800 text-white"
+        : "border-blue-900 bg-blue-900 text-white";
 
   return (
     <div className="space-y-5">

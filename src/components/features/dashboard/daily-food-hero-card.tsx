@@ -109,14 +109,14 @@ export function DailyFoodHeroCard({
         : "Periode selesai";
 
   return (
-    <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-sky-600 via-blue-600 to-blue-700 p-5 text-white shadow-lg shadow-blue-600/20 sm:p-6">
+    <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-blue-800 via-blue-900 to-slate-900 p-5 text-white shadow-lg shadow-blue-950/25 sm:p-6">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -z-10 -top-16 -right-12 h-48 w-48 rounded-full bg-white/15 blur-2xl"
+        className="pointer-events-none absolute -z-10 -top-16 -right-12 h-48 w-48 rounded-full bg-sky-400/15 blur-2xl"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -z-10 -bottom-20 -left-12 h-48 w-48 rounded-full bg-sky-300/20 blur-2xl"
+        className="pointer-events-none absolute -z-10 -bottom-20 -left-12 h-48 w-48 rounded-full bg-blue-400/15 blur-2xl"
       />
       <span
         aria-hidden="true"
