@@ -70,8 +70,8 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
         className={cn(
           "flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] transition-colors",
           isActive
-            ? "font-semibold text-emerald-800"
-            : "font-medium text-slate-400 hover:text-slate-600"
+            ? "font-semibold text-slate-950"
+            : "font-medium text-slate-400 hover:text-slate-700"
         )}
       >
         <Icon
@@ -109,10 +109,10 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
                   aria-label="Catat Pengeluaran"
                   className="group -mt-5 flex flex-col items-center focus:outline-none"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-800 text-white shadow-md shadow-emerald-950/25 ring-[3px] ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white shadow-md shadow-blue-600/25 ring-[3px] ring-white transition-transform group-hover:scale-105 group-active:scale-95">
                     <Plus className="h-5 w-5 stroke-[2.4px]" />
                   </span>
-                  <span className="mt-0.5 text-[10px] font-semibold text-emerald-900">
+                  <span className="mt-0.5 text-[10px] font-semibold text-slate-900">
                     Catat
                   </span>
                 </button>
@@ -123,10 +123,10 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
               href={bucketsHref}
               className="group -mt-5 flex flex-col items-center"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-800 text-white shadow-md shadow-emerald-950/25 ring-[3px] ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white shadow-md shadow-blue-600/25 ring-[3px] ring-white transition-transform group-hover:scale-105 group-active:scale-95">
                 <Plus className="h-5 w-5 stroke-[2.4px]" />
               </span>
-              <span className="mt-0.5 text-[10px] font-semibold text-emerald-900">
+              <span className="mt-0.5 text-[10px] font-semibold text-slate-900">
                 Pos Baru
               </span>
             </Link>

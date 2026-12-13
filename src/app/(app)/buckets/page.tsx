@@ -178,9 +178,9 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
       <Separator className="bg-slate-200/80" />
 
       {/* Section B: Buckets */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div>
+      <section className="space-y-5">
+        <div className="flex items-start justify-between gap-2 border-b border-slate-200/70 pb-4">
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
                 Daftar Kantong
@@ -189,15 +189,17 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
                 {summary.buckets.length}
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="mt-1 w-[90%] text-xs leading-relaxed text-slate-500">
               Pilih kantong untuk melihat mutasi atau mengubah alokasi.
             </p>
           </div>
-          <BucketFormDialog
-            mode="create"
-            periodId={activePeriod.id}
-            unallocatedIncome={summary.unallocatedIncome}
-          />
+          <div className="shrink-0">
+            <BucketFormDialog
+              mode="create"
+              periodId={activePeriod.id}
+              unallocatedIncome={summary.unallocatedIncome}
+            />
+          </div>
         </div>
 
         {summary.buckets.length === 0 ? (
