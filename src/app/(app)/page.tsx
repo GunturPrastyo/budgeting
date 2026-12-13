@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, Layers, Plus } from "lucide-react";
-import { BucketCard } from "@/components/features/buckets/bucket-card";
+import { AlertTriangle, ArrowRight, Layers } from "lucide-react";
 import { BucketFormDialog } from "@/components/features/buckets/bucket-form-dialog";
+import { BucketServiceGrid } from "@/components/features/dashboard/bucket-service-grid";
 import { DailyFoodHeroCard } from "@/components/features/dashboard/daily-food-hero-card";
 import { QuickActionDock } from "@/components/features/dashboard/quick-action-dock";
 import { ExpenseList } from "@/components/features/expenses/expense-list";
 import { OnboardingCard } from "@/components/features/periods/onboarding-card";
 import { CarryOverCard } from "@/components/features/periods/carry-over-card";
 import { EmptyState } from "@/components/features/shared/empty-state";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatIDR } from "@/lib/format";
 import { requireSessionUser } from "@/lib/session";
@@ -43,7 +42,6 @@ export default async function DashboardPage({
   const periodQuery = `?periodId=${encodeURIComponent(activePeriod.id)}`;
   const periodStartIso = activePeriod.startDate.toISOString();
   const periodEndIso = activePeriod.endDate.toISOString();
-  const spendingBuckets = summary.buckets.filter((b) => b.type === "SPENDING");
 
   const bucketOptions = summary.buckets.map((b) => ({
     id: b.id,
@@ -201,45 +199,11 @@ export default async function DashboardPage({
             }
           />
         ) : (
-          <div className="space-y-3">
-            {spendingBuckets.length === 0 && (
-              <Card className="border-dashed border-slate-300 shadow-none">
-                <CardContent className="flex flex-col items-start justify-between gap-3 p-4">
-                  <div className="space-y-1">
-                    <p className="text-sm font-bold text-slate-950">
-                      Belum ada Pos Belanja
-                    </p>
-                    <p className="text-xs leading-relaxed text-slate-500">
-                      Tambahkan kantong belanja sesuai kebutuhan Anda dengan
-                      ikon dan warna pilihan.
-                    </p>
-                  </div>
-                  <BucketFormDialog
-                    mode="create"
-                    periodId={activePeriod.id}
-                    unallocatedIncome={summary.unallocatedIncome}
-                    trigger={
-                      <Button size="sm" className="gap-1.5 rounded-xl">
-                        <Plus className="h-4 w-4" />
-                        <span>Buat Pos Belanja</span>
-                      </Button>
-                    }
-                  />
-                </CardContent>
-              </Card>
-            )}
-            <div className="grid gap-3">
-              {summary.buckets.map((bucket) => (
-                <BucketCard
-                  key={bucket.id}
-                  bucket={bucket}
-                  dayStatus={summary.dayStatus}
-                  periodStartIso={periodStartIso}
-                  periodEndIso={periodEndIso}
-                />
-              ))}
-            </div>
-          </div>
+          <BucketServiceGrid
+            periodId={activePeriod.id}
+            unallocatedIncome={summary.unallocatedIncome}
+            buckets={summary.buckets}
+          />
         )}
       </section>
 

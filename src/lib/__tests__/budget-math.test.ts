@@ -8,6 +8,7 @@ import {
   isDailyFoodBucket,
 } from "../budget-math";
 import {
+  formatCompactIDR,
   formatIDR,
   parseDateInputToUTCNoon,
   parseIDRDigits,
@@ -33,6 +34,14 @@ describe("IDR currency formatting and integer precision", () => {
     assert.equal(parseIDRDigits("Rp 5.000.000"), 5_000_000);
     assert.equal(parseIDRDigits("25.000"), 25_000);
     assert.equal(parseIDRDigits(""), 0);
+  });
+
+  it("formats compact IDR labels cleanly for service grid tiles", () => {
+    assert.equal(formatCompactIDR(1_500_000), "Rp 1,5 jt");
+    assert.equal(formatCompactIDR(2_000_000), "Rp 2 jt");
+    assert.equal(formatCompactIDR(450_000), "Rp 450 rb");
+    assert.equal(formatCompactIDR(-75_000), "-Rp 75 rb");
+    assert.equal(formatCompactIDR(0), "Rp 0");
   });
 });
 

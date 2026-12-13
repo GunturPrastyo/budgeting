@@ -33,6 +33,7 @@ import type { ActionState } from "@/lib/validations/shared";
 type ExistingPeriodOption = {
   id: string;
   name: string;
+  bucketNames?: string[];
 };
 
 type PeriodFormDialogProps = {
@@ -60,9 +61,21 @@ export function PeriodFormDialog({
   redirectOnCreate = false,
 }: PeriodFormDialogProps) {
   const router = useRouter();
+  const defaultCopyId = existingPeriods[0]?.id ?? "none";
   const [open, setOpen] = React.useState(false);
   const [copyFromPeriodId, setCopyFromPeriodId] =
-    React.useState<string>("none");
+    React.useState<string>(defaultCopyId);
+
+  const selectedSourcePeriod = existingPeriods.find(
+    (item) => item.id === copyFromPeriodId
+  );
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen && mode === "create") {
+      setCopyFromPeriodId(existingPeriods[0]?.id ?? "none");
+    }
+  };
 
   const defaults = React.useMemo(() => getDefaultMonthPeriod(), []);
 
@@ -116,7 +129,7 @@ export function PeriodFormDialog({
     : defaults.endDate;
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         {trigger ??
           (mode === "create" ? (
@@ -216,24 +229,28 @@ export function PeriodFormDialog({
           {mode === "create" && existingPeriods.length > 0 && (
             <div className="space-y-1.5">
               <Label htmlFor="copy-period-select">
-                Salin Kantong dari Periode Sebelumnya (Opsional)
+                Pengaturan Kantong Anggaran
               </Label>
               <Select
                 value={copyFromPeriodId}
                 onValueChange={setCopyFromPeriodId}
               >
                 <SelectTrigger id="copy-period-select" className="h-10 rounded-xl">
-                  <SelectValue placeholder="Hanya pos bawaan" />
+                  <SelectValue placeholder="Pilih pengaturan kantong" />
                 </SelectTrigger>
                 <SelectContent>
+                  {existingPeriods.map((item) => {
+                    const count = item.bucketNames?.length;
+                    return (
+                      <SelectItem key={item.id} value={item.id}>
+                        Pakai settingan dari {item.name}
+                        {count ? ` (${count} pos)` : ""}
+                      </SelectItem>
+                    );
+                  })}
                   <SelectItem value="none">
-                    Hanya pos bawaan (Uang Makan &amp; Nabung)
+                    Mulai dari awal (hanya Uang Makan &amp; Nabung)
                   </SelectItem>
-                  {existingPeriods.map((item) => (
-                    <SelectItem key={item.id} value={item.id}>
-                      Salin semua kantong dari {item.name}
-                    </SelectItem>
-                  ))}
                 </SelectContent>
               </Select>
               <input
@@ -241,6 +258,22 @@ export function PeriodFormDialog({
                 name="copyFromPeriodId"
                 value={copyFromPeriodId}
               />
+            </div>
+          )}
+
+          {mode === "create" && selectedSourcePeriod && (
+            <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs leading-relaxed text-emerald-950">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <span>
+                Susunan kantong dari{" "}
+                <strong>{selectedSourcePeriod.name}</strong> (nama, ikon, warna
+                &amp; nominal alokasi) otomatis dipakai ulang
+                {selectedSourcePeriod.bucketNames &&
+                selectedSourcePeriod.bucketNames.length > 0
+                  ? `: ${selectedSourcePeriod.bucketNames.join(" | ")}.`
+                  : "."}{" "}
+                Tetap bisa diubah kapan saja.
+              </span>
             </div>
           )}
 

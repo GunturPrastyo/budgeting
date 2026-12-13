@@ -14,7 +14,11 @@ export default async function PeriodsPage() {
   const user = await requireSessionUser();
   const periods = await listUserPeriods(user.id);
 
-  const existingOptions = periods.map((p) => ({ id: p.id, name: p.name }));
+  const existingOptions = periods.map((p) => ({
+    id: p.id,
+    name: p.name,
+    bucketNames: p.summary.buckets.map((b) => b.name),
+  }));
 
   return (
     <div className="space-y-5">

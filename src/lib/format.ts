@@ -44,6 +44,26 @@ export function formatIDR(amount: number): string {
   return idrFormatter.format(safeInt);
 }
 
+export function formatCompactIDR(amount: number): string {
+  const safeInt = Number.isFinite(amount) ? Math.trunc(amount) : 0;
+  const sign = safeInt < 0 ? "-" : "";
+  const abs = Math.abs(safeInt);
+
+  if (abs >= 1_000_000_000) {
+    const val = Math.round((abs / 1_000_000_000) * 10) / 10;
+    return `${sign}Rp ${String(val).replace(".", ",")} M`;
+  }
+  if (abs >= 1_000_000) {
+    const val = Math.round((abs / 1_000_000) * 10) / 10;
+    return `${sign}Rp ${String(val).replace(".", ",")} jt`;
+  }
+  if (abs >= 1_000) {
+    const val = Math.round(abs / 1_000);
+    return `${sign}Rp ${val} rb`;
+  }
+  return `${sign}Rp ${abs}`;
+}
+
 export function formatThousandID(amount: number): string {
   const safeInt = Number.isFinite(amount) ? Math.trunc(amount) : 0;
   return thousandFormatter.format(safeInt);
