@@ -63,10 +63,7 @@ export function BucketCard({
 
   return (
     <Link href={`/buckets/${bucket.id}`} className="group block">
-      <Card
-        className="border-slate-200/80 bg-white shadow-[0_6px_20px_-12px_rgba(15,23,42,0.12)] transition-all duration-150 group-hover:border-slate-300 group-hover:shadow-md"
-        style={{ borderLeftWidth: "4px", borderLeftColor: bucket.color }}
-      >
+      <Card className="border-slate-200/80 bg-white shadow-[0_6px_20px_-12px_rgba(15,23,42,0.12)] transition-all duration-150 group-hover:border-slate-300 group-hover:shadow-md">
         <CardContent className="p-4">
           <div className="flex flex-col gap-3">
             <div className="flex min-w-0 items-center gap-3">
