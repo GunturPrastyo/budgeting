@@ -149,7 +149,7 @@ export function PeriodFormDialog({
           ))}
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>
             {mode === "create" ? "Buat Periode Anggaran" : "Edit Periode"}

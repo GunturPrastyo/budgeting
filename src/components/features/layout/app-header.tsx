@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Calendar, ChevronDown, LogOut, User, Wallet } from "lucide-react";
+import { Calendar, ChevronDown, LogOut, Wallet } from "lucide-react";
 import { logoutAction } from "@/actions/auth.actions";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,38 +49,41 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
     ? `/?periodId=${encodeURIComponent(currentPeriod.id)}`
     : "/";
 
+  const initials =
+    user.name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? "")
+      .join("") || "U";
+
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between gap-2 px-4">
+    <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/95 backdrop-blur-md">
+      <div className="flex h-14 items-center justify-between gap-2 px-4">
         <Link
           href={homeHref}
-          className="flex items-center gap-2.5 text-slate-950 transition-opacity hover:opacity-85"
+          className="flex items-center gap-2 text-slate-950 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-800 text-white">
             <Wallet className="h-4 w-4" />
           </span>
-          <div className="leading-tight">
-            <span className="block text-[15px] font-bold tracking-tight text-slate-950">
-              AlokasiPos
-            </span>
-            <span className="block text-[11px] font-medium text-slate-500">
-              Halo, {user.name.split(" ")[0]}
-            </span>
-          </div>
+          <span className="text-sm font-bold tracking-tight text-slate-950">
+            AlokasiPos
+          </span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {periods.length > 0 && currentPeriod && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-9 max-w-[155px] gap-1.5 rounded-full border-slate-200 bg-slate-100/80 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-200/70"
+                  className="h-8 max-w-[140px] gap-1 rounded-full border-slate-200/80 bg-slate-50 px-2.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
                 >
-                  <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                  <Calendar className="h-3 w-3 shrink-0 text-blue-700" />
                   <span className="truncate">{currentPeriod.name}</span>
-                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <ChevronDown className="h-3 w-3 shrink-0 text-slate-400" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -122,10 +125,10 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9 rounded-full border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+                className="h-8 w-8 rounded-full bg-blue-900/10 text-[11px] font-bold text-blue-900 hover:bg-blue-900/15"
                 aria-label="Menu akun"
               >
-                <User className="h-4 w-4" />
+                {initials}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent

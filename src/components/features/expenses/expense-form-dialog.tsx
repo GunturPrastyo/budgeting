@@ -117,7 +117,7 @@ export function ExpenseFormDialog({
           ))}
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>
             {mode === "create" ? "Catat Pengeluaran" : "Edit Pengeluaran"}

@@ -68,15 +68,15 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
         key={item.href}
         href={href}
         className={cn(
-          "flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-[11px] transition-colors",
+          "flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] transition-colors",
           isActive
-            ? "font-bold text-blue-600"
-            : "font-medium text-slate-400 hover:text-slate-700"
+            ? "font-semibold text-blue-800"
+            : "font-medium text-slate-400 hover:text-slate-600"
         )}
       >
         <Icon
           className={cn(
-            "h-5 w-5",
+            "h-[19px] w-[19px]",
             isActive ? "stroke-[2.25px]" : "stroke-[1.75px]"
           )}
         />
@@ -92,9 +92,9 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[480px] border-t border-slate-200/80 bg-white/95 shadow-[0_-4px_16px_rgba(15,23,42,0.05)] backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[480px] border-t border-slate-200/60 bg-white/95 shadow-[0_-2px_12px_rgba(15,23,42,0.04)] backdrop-blur-md"
     >
-      <div className="grid h-16 grid-cols-5 items-center px-2">
+      <div className="grid h-[60px] grid-cols-5 items-center px-1.5">
         {LEFT_ITEMS.map(renderLink)}
 
         {/* Center Raised Floating Action (BRImo / GoPay / DANA style) */}
@@ -107,12 +107,12 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
                 <button
                   type="button"
                   aria-label="Catat Pengeluaran"
-                  className="group -mt-6 flex flex-col items-center focus:outline-none"
+                  className="group -mt-5 flex flex-col items-center focus:outline-none"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
-                    <Plus className="h-5 w-5 stroke-[2.5px]" />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-800 text-white shadow-md shadow-blue-950/25 ring-[3px] ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+                    <Plus className="h-5 w-5 stroke-[2.4px]" />
                   </span>
-                  <span className="mt-1 text-[11px] font-bold text-slate-900">
+                  <span className="mt-0.5 text-[10px] font-semibold text-blue-900">
                     Catat
                   </span>
                 </button>
@@ -121,12 +121,12 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
           ) : (
             <Link
               href={bucketsHref}
-              className="group -mt-6 flex flex-col items-center"
+              className="group -mt-5 flex flex-col items-center"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
-                <Plus className="h-5 w-5 stroke-[2.5px]" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-800 text-white shadow-md shadow-blue-950/25 ring-[3px] ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+                <Plus className="h-5 w-5 stroke-[2.4px]" />
               </span>
-              <span className="mt-1 text-[11px] font-bold text-slate-900">
+              <span className="mt-0.5 text-[10px] font-semibold text-blue-900">
                 Pos Baru
               </span>
             </Link>

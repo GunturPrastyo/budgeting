@@ -51,7 +51,7 @@ export function QuickActionDock({
               disabled={buckets.length === 0}
               className="group flex flex-col items-center gap-1.5 rounded-xl py-1 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white transition-transform group-hover:scale-105 group-active:scale-95">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-800 text-white transition-transform group-hover:scale-105 group-active:scale-95">
                 <ReceiptText className="h-5 w-5" />
               </span>
               <span className="text-xs font-semibold text-slate-800">
@@ -70,7 +70,7 @@ export function QuickActionDock({
               type="button"
               className="group flex flex-col items-center gap-1.5 rounded-xl py-1 transition-colors hover:bg-slate-50"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-100 bg-emerald-50 text-emerald-600 transition-transform group-hover:scale-105 group-active:scale-95">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white transition-transform group-hover:scale-105 group-active:scale-95">
                 <ArrowDownLeft className="h-5 w-5" />
               </span>
               <span className="text-xs font-semibold text-slate-800">
@@ -90,7 +90,7 @@ export function QuickActionDock({
               type="button"
               className="group flex flex-col items-center gap-1.5 rounded-xl py-1 transition-colors hover:bg-slate-50"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600 transition-transform group-hover:scale-105 group-active:scale-95">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-600 text-white transition-transform group-hover:scale-105 group-active:scale-95">
                 <FolderPlus className="h-5 w-5" />
               </span>
               <span className="text-xs font-semibold text-slate-800">
@@ -105,7 +105,7 @@ export function QuickActionDock({
           href={transactionsHref}
           className="group flex flex-col items-center gap-1.5 rounded-xl py-1 transition-colors hover:bg-slate-50"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-100 bg-violet-50 text-violet-600 transition-transform group-hover:scale-105 group-active:scale-95">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-600 text-white transition-transform group-hover:scale-105 group-active:scale-95">
             <ArrowLeftRight className="h-5 w-5" />
           </span>
           <span className="text-xs font-semibold text-slate-800">Mutasi</span>

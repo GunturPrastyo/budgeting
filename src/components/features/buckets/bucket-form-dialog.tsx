@@ -110,7 +110,7 @@ export function BucketFormDialog({
           ))}
       </DialogTrigger>
 
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>
             {mode === "create" ? "Tambah Kantong Baru" : "Edit Kantong"}

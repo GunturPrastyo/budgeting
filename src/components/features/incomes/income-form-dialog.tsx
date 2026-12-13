@@ -80,7 +80,7 @@ export function IncomeFormDialog({
           ))}
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>
             {mode === "create" ? "Tambah Pemasukan" : "Edit Pemasukan"}
