@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b1120",
+  themeColor: "#2563eb",
 };
 
 // Some browser extensions (e.g. VPN / security tools) inject `bis_*` attributes

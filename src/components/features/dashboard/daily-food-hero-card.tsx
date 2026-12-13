@@ -109,31 +109,31 @@ export function DailyFoodHeroCard({
         : "Periode selesai";
 
   return (
-    <section className="relative isolate overflow-hidden rounded-3xl bg-[#0b1120] p-5 text-white shadow-lg shadow-slate-900/15 sm:p-6">
+    <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-sky-600 via-blue-600 to-blue-700 p-5 text-white shadow-lg shadow-blue-600/20 sm:p-6">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -z-10 -top-16 -right-12 h-48 w-48 rounded-full bg-sky-500/20 blur-2xl"
+        className="pointer-events-none absolute -z-10 -top-16 -right-12 h-48 w-48 rounded-full bg-white/15 blur-2xl"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -z-10 -bottom-20 -left-12 h-48 w-48 rounded-full bg-indigo-500/20 blur-2xl"
+        className="pointer-events-none absolute -z-10 -bottom-20 -left-12 h-48 w-48 rounded-full bg-sky-300/20 blur-2xl"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -z-10 top-8 right-6 h-24 w-24 rounded-full border border-white/5"
+        className="pointer-events-none absolute -z-10 top-8 right-6 h-24 w-24 rounded-full border border-white/10"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -z-10 top-3 right-1 h-36 w-36 rounded-full border border-white/5"
+        className="pointer-events-none absolute -z-10 top-3 right-1 h-36 w-36 rounded-full border border-white/10"
       />
       {/* Top Wallet Header */}
       <div className="flex flex-col gap-2.5">
         <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
-            <Utensils className="h-3.5 w-3.5 text-sky-400" />
+          <div className="flex items-center gap-1.5 text-xs font-medium text-blue-100">
+            <Utensils className="h-3.5 w-3.5 text-white" />
             <span>Jatah Makan Harian</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-slate-400">
+            <span className="text-white/40">|</span>
+            <span className="text-blue-100/90">
               {dailyFoodBucket?.name ?? "Uang Makan"}
             </span>
           </div>
@@ -144,7 +144,7 @@ export function DailyFoodHeroCard({
                 {displayMoney(safeDailySpend)}
               </span>
               {dailyFoodBucket && dayStatus.remainingDays > 0 && (
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-blue-100/90">
                   / hari
                 </span>
               )}
@@ -156,7 +156,7 @@ export function DailyFoodHeroCard({
               aria-label={
                 hideAmounts ? "Tampilkan nominal" : "Sembunyikan nominal"
               }
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
             >
               {hideAmounts ? (
                 <EyeOff className="h-3.5 w-3.5" />
@@ -168,7 +168,7 @@ export function DailyFoodHeroCard({
         </div>
 
         {dailyFoodBucket && (
-          <span className="shrink-0 self-end rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-xs font-semibold text-sky-300 tabular-nums">
+          <span className="shrink-0 self-end rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-xs font-semibold text-white tabular-nums">
             {dayBadgeLabel}
           </span>
         )}
@@ -176,14 +176,14 @@ export function DailyFoodHeroCard({
 
       {/* Wallet Food Status Panel */}
       {!dailyFoodBucket ? (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 text-xs leading-relaxed text-slate-300">
+        <div className="mt-4 rounded-2xl border border-white/15 bg-white/12 p-3.5 text-xs leading-relaxed text-blue-50">
           Buat kantong bernama <strong className="text-white">Uang Makan</strong>{" "}
           untuk mengaktifkan hitungan sisa hari dan jatah makan harian otomatis.
         </div>
       ) : (
-        <div className="mt-4 space-y-2.5 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+        <div className="mt-4 space-y-2.5 rounded-2xl border border-white/15 bg-white/12 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-xs text-slate-300">
+            <div className="text-xs text-blue-50">
               Makan hari ini:{" "}
               <strong className="font-semibold text-white tabular-nums">
                 {displayMoney(spentToday)}
@@ -191,7 +191,7 @@ export function DailyFoodHeroCard({
             </div>
 
             {dayStatus.status === "COMPLETED" ? (
-              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+              <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white">
                 Periode selesai
               </span>
             ) : (
@@ -199,8 +199,8 @@ export function DailyFoodHeroCard({
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                     isTodayOverDailySafe
-                      ? "bg-rose-500/20 text-rose-300"
-                      : "bg-emerald-500/20 text-emerald-300"
+                      ? "bg-rose-500/35 text-white"
+                      : "bg-emerald-400/25 text-emerald-50"
                   }`}
                 >
                   {isTodayOverDailySafe ? (
@@ -219,12 +219,12 @@ export function DailyFoodHeroCard({
             )}
           </div>
 
-          <div className="border-t border-white/10" />
+          <div className="border-t border-white/15" />
 
           <div className="flex flex-wrap items-center justify-between gap-y-1.5 text-xs">
             <Link
               href={`/buckets/${dailyFoodBucket.id}`}
-              className="group inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-white"
+              className="group inline-flex items-center gap-1 text-blue-50 transition-colors hover:text-white"
             >
               <span>
                 Sisa {dailyFoodBucket.name}:{" "}
@@ -232,18 +232,18 @@ export function DailyFoodHeroCard({
                   {displayMoney(dailyFoodBucket.remainingBalance)}
                 </strong>
               </span>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
+              <ChevronRight className="h-3.5 w-3.5 text-blue-100 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
             </Link>
 
-            <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 tabular-nums">
-              <Calendar className="h-3 w-3 text-slate-500" />
+            <span className="inline-flex items-center gap-1 text-[11px] text-blue-100/90 tabular-nums">
+              <Calendar className="h-3 w-3 text-blue-100/80" />
               <span>
                 {liveNow ? formatDateID(liveNow) : "Hari ini"} -{" "}
                 {formatDateID(endDate)}
               </span>
               {dayStatus.status === "ACTIVE" && (
                 <>
-                  <span className="text-slate-600">|</span>
+                  <span className="text-white/40">|</span>
                   <span>
                     {dayStatus.elapsedDays}/{dayStatus.totalDays} hr
                   </span>
@@ -256,36 +256,36 @@ export function DailyFoodHeroCard({
 
       {/* Bottom 2 Wallet Pockets */}
       <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-        <div className="rounded-2xl border border-white/8 bg-white/[0.05] p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
-            <Wallet className="h-3.5 w-3.5 text-slate-300" />
+        <div className="rounded-2xl border border-white/15 bg-white/12 p-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-blue-100">
+            <Wallet className="h-3.5 w-3.5 text-white" />
             <span>Sisa Pos Lainnya</span>
           </div>
           <p
             className={`mt-1 text-[15px] font-bold tracking-tight tabular-nums ${
-              remainingSpendingBalance < 0 ? "text-rose-300" : "text-white"
+              remainingSpendingBalance < 0 ? "text-rose-200" : "text-white"
             }`}
           >
             {displayMoney(remainingSpendingBalance)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
+          <p className="mt-0.5 text-[11px] text-blue-100/85 tabular-nums">
             Alokasi {displayMoney(totalSpendingAllocated)}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/8 bg-white/[0.05] p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
-            <PiggyBank className="h-3.5 w-3.5 text-emerald-400" />
+        <div className="rounded-2xl border border-white/15 bg-white/12 p-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-blue-100">
+            <PiggyBank className="h-3.5 w-3.5 text-emerald-200" />
             <span>Tabungan</span>
           </div>
-          <p className="mt-1 text-[15px] font-bold tracking-tight text-emerald-400 tabular-nums">
+          <p className="mt-1 text-[15px] font-bold tracking-tight text-white tabular-nums">
             {displayMoney(remainingSavingBalance)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
+          <p className="mt-0.5 text-[11px] text-blue-100/85 tabular-nums">
             Alokasi {displayMoney(totalSavingAllocated)}
             {savingCarryIn > 0 && (
               <>
-                <span className="mx-1 text-slate-600">|</span>
+                <span className="mx-1 text-white/40">|</span>
                 Bawaan {displayMoney(savingCarryIn)}
               </>
             )}

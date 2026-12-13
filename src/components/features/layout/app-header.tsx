@@ -56,7 +56,7 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
           href={homeHref}
           className="flex items-center gap-2.5 text-slate-950 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b1120] text-white shadow-xs">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
             <Wallet className="h-4 w-4" />
           </span>
           <div className="leading-tight">

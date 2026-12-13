@@ -70,7 +70,7 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
         className={cn(
           "flex flex-col items-center justify-center gap-1 rounded-xl py-1 text-[11px] transition-colors",
           isActive
-            ? "font-bold text-slate-950"
+            ? "font-bold text-blue-600"
             : "font-medium text-slate-400 hover:text-slate-700"
         )}
       >
@@ -109,7 +109,7 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
                   aria-label="Catat Pengeluaran"
                   className="group -mt-6 flex flex-col items-center focus:outline-none"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b1120] text-white shadow-lg shadow-slate-900/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
                     <Plus className="h-5 w-5 stroke-[2.5px]" />
                   </span>
                   <span className="mt-1 text-[11px] font-bold text-slate-900">
@@ -123,7 +123,7 @@ export function BottomNav({ activePeriodId, bucketsByPeriod }: BottomNavProps) {
               href={bucketsHref}
               className="group -mt-6 flex flex-col items-center"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b1120] text-white shadow-lg shadow-slate-900/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 ring-4 ring-white transition-transform group-hover:scale-105 group-active:scale-95">
                 <Plus className="h-5 w-5 stroke-[2.5px]" />
               </span>
               <span className="mt-1 text-[11px] font-bold text-slate-900">
