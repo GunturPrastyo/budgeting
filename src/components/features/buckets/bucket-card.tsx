@@ -86,7 +86,6 @@ export function BucketCard({
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white"
                 style={{
                   backgroundColor: bucket.color,
-                  boxShadow: `0 8px 16px -8px ${bucket.color}`,
                 }}
                 aria-hidden="true"
               >
