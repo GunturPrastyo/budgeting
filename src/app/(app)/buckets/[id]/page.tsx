@@ -215,8 +215,8 @@ export default async function BucketDetailPage({
       </Card>
 
       {/* Itemized Expenses for this Bucket */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2 px-0.5">
+      <section className="space-y-4 pt-1">
+        <div className="flex items-center gap-2 border-b border-slate-200/70 px-0.5 pb-3">
           <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
             Riwayat Mutasi
           </h2>
