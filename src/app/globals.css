@@ -91,3 +91,34 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+[data-sonner-toast] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-sonner-toast]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: currentColor;
+  opacity: 0.35;
+  transform-origin: left center;
+  animation: toast-countdown 3500ms linear forwards;
+}
+
+[data-sonner-toast]:hover::after {
+  animation-play-state: paused;
+}

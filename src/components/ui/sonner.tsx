@@ -9,7 +9,7 @@ export function Toaster() {
       offset={{ bottom: 76 }}
       mobileOffset={{ bottom: 76 }}
       richColors
-      closeButton
+      closeButton={false}
       duration={3500}
       toastOptions={{
         classNames: {

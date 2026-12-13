@@ -184,7 +184,7 @@ export function DailyFoodHeroCard({
         <div className="mt-4 space-y-2.5 rounded-2xl border border-white/15 bg-white/10 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs text-emerald-100/80">
-              Makan hari ini:{" "}
+              Makan hari ini{" "}
               <strong className="font-semibold text-white tabular-nums">
                 {displayMoney(spentToday)}
               </strong>
@@ -227,7 +227,7 @@ export function DailyFoodHeroCard({
               className="group inline-flex items-center gap-1 text-emerald-100/80 transition-colors hover:text-white"
             >
               <span>
-                Sisa {dailyFoodBucket.name}:{" "}
+                Sisa {dailyFoodBucket.name}{" "}
                 <strong className="font-semibold text-white tabular-nums">
                   {displayMoney(dailyFoodBucket.remainingBalance)}
                 </strong>
