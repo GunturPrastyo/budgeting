@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 const LEFT_ITEMS = [
   { href: "/", label: "Beranda", icon: Home, keepPeriod: true },
-  { href: "/buckets", label: "Kantong", icon: Layers, keepPeriod: true },
+  { href: "/buckets", label: "Pos", icon: Layers, keepPeriod: true },
 ] as const;
 
 const RIGHT_ITEMS = [

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | AlokasiPos",
   },
   description:
-    "Aplikasi keuangan pribadi berbasis metode Alokasi Pos (Envelope Budgeting) untuk mengatur pemasukan, kantong anggaran, dan jatah makan harian.",
+    "Aplikasi keuangan pribadi berbasis metode Alokasi Pos (Envelope Budgeting) untuk mengatur pemasukan, pos anggaran, dan jatah makan harian.",
 };
 
 export const viewport: Viewport = {

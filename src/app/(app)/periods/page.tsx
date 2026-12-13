@@ -43,7 +43,7 @@ export default async function PeriodsPage() {
         <EmptyState
           icon={CalendarRange}
           title="Belum ada periode anggaran"
-          description="Buat periode anggaran pertama Anda (misalnya Desember 2026) untuk mulai mencatat pemasukan dan kantong anggaran."
+          description="Buat periode anggaran pertama Anda (misalnya Desember 2026) untuk mulai mencatat pemasukan dan pos anggaran."
           action={
             <PeriodFormDialog mode="create" redirectOnCreate={true} />
           }

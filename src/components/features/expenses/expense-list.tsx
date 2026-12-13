@@ -48,7 +48,7 @@ export function ExpenseList({
   showBucketBadge = true,
   defaultBucketId,
   emptyTitle = "Belum ada mutasi pengeluaran",
-  emptyDescription = "Catat pengeluaran Anda agar sisa saldo setiap kantong anggaran selalu terpantau akurat.",
+  emptyDescription = "Catat pengeluaran Anda agar sisa saldo setiap pos anggaran selalu terpantau akurat.",
 }: ExpenseListProps) {
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
@@ -161,7 +161,7 @@ export function ExpenseList({
               <AlertDialogTitle>Hapus pengeluaran ini?</AlertDialogTitle>
               <AlertDialogDescription>
                 Pengeluaran &ldquo;{expense.description}&rdquo; sebesar{" "}
-                {formatIDR(expense.amount)} akan dihapus dan saldo kantong{" "}
+                {formatIDR(expense.amount)} akan dihapus dan saldo pos{" "}
                 <strong>{expense.bucket.name}</strong> akan bertambah kembali
                 secara otomatis.
               </AlertDialogDescription>

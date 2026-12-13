@@ -53,7 +53,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
       <EmptyState
         icon={Banknote}
         title="Belum ada pemasukan"
-        description="Tambahkan gaji atau penghasilan periode ini agar Anda dapat membagi alokasi ke setiap kantong anggaran."
+        description="Tambahkan gaji atau penghasilan periode ini agar Anda dapat membagi alokasi ke setiap pos anggaran."
         action={<IncomeFormDialog mode="create" periodId={periodId} />}
       />
     );

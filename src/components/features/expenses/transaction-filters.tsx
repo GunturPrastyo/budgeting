@@ -87,7 +87,7 @@ export function TransactionFilters({
                 : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
             }`}
           >
-            Semua Kantong
+            Semua Pos
           </button>
 
           {buckets.map((bucket) => {

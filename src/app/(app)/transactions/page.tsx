@@ -127,8 +127,8 @@ export default async function TransactionsPage({
         }
         emptyDescription={
           isFiltered
-            ? "Coba ubah kata kunci pencarian atau pilih kantong anggaran lainnya."
-            : "Catat pengeluaran Anda agar sisa saldo setiap kantong selalu terpantau."
+            ? "Coba ubah kata kunci pencarian atau pilih pos anggaran lainnya."
+            : "Catat pengeluaran Anda agar sisa saldo setiap pos selalu terpantau."
         }
       />
     </div>

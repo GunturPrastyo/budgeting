@@ -113,14 +113,14 @@ export function BucketFormDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {mode === "create" ? "Tambah Kantong Baru" : "Edit Kantong"}
+            {mode === "create" ? "Tambah Pos Baru" : "Edit Pos"}
           </DialogTitle>
           <DialogDescription>
             {isDailySystem
               ? "Pos bawaan jatah harian. Anda dapat mengganti nama, nominal alokasi, dan warnanya."
               : isSavingSystem
                 ? "Pos bawaan tabungan. Nominal alokasi dan warna dapat disesuaikan kapan saja."
-                : "Buat kantong pengeluaran baru lengkap dengan ikon dan warna pilihan Anda."}
+                : "Buat pos pengeluaran baru lengkap dengan ikon dan warna pilihan Anda."}
           </DialogDescription>
         </DialogHeader>
 

@@ -150,21 +150,21 @@ export default async function DashboardPage({
         <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-800">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <p>
-            Total alokasi kantong melebihi pemasukan sebesar{" "}
+            Total alokasi pos melebihi pemasukan sebesar{" "}
             <strong className="font-semibold tabular-nums">
               {formatIDR(Math.abs(summary.unallocatedIncome))}
             </strong>
-            . Tambahkan pemasukan atau sesuaikan nominal di menu Kantong.
+            . Tambahkan pemasukan atau sesuaikan nominal di menu Pos.
           </p>
         </div>
       )}
 
-      {/* Kantong / Pos Anggaran Section */}
+      {/* Pos Anggaran Section */}
       <section className="space-y-3 pt-1">
         <div className="flex items-center justify-between gap-2 px-0.5">
           <div className="flex items-center gap-2">
             <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
-              Kantong Anggaran
+              Pos Anggaran
             </h2>
             <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
               {summary.buckets.length}
@@ -182,8 +182,8 @@ export default async function DashboardPage({
         {summary.buckets.length === 0 ? (
           <EmptyState
             icon={Layers}
-            title="Belum ada kantong anggaran"
-            description="Buat kantong sesuai kebutuhan Anda, seperti Uang Makan, Kebutuhan Rumah, dan Nabung untuk mulai membagi pemasukan."
+            title="Belum ada pos anggaran"
+            description="Buat pos sesuai kebutuhan Anda, seperti Uang Makan, Kebutuhan Rumah, dan Nabung untuk mulai membagi pemasukan."
             action={
               <BucketFormDialog
                 mode="create"

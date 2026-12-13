@@ -26,7 +26,7 @@ export default function LoginPage() {
         <CardHeader className="pb-4">
           <CardTitle className="text-lg text-slate-950">Masuk ke Akun</CardTitle>
           <CardDescription className="text-xs text-slate-500">
-            Kelola pemasukan dan kantong anggaran bulanan Anda.
+            Kelola pemasukan dan pos anggaran bulanan Anda.
           </CardDescription>
         </CardHeader>
         <CardContent>

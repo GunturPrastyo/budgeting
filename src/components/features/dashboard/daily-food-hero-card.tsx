@@ -177,7 +177,7 @@ export function DailyFoodHeroCard({
       {/* Wallet Food Status Panel */}
       {!dailyFoodBucket ? (
         <div className="mt-4 rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs leading-relaxed text-emerald-100/80">
-          Buat kantong bernama <strong className="text-white">Uang Makan</strong>{" "}
+          Buat pos bernama <strong className="text-white">Uang Makan</strong>{" "}
           untuk mengaktifkan hitungan sisa hari dan jatah makan harian otomatis.
         </div>
       ) : (

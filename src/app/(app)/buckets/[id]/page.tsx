@@ -16,7 +16,7 @@ import { requireSessionUser } from "@/lib/session";
 import { getBucketDetail } from "@/services/bucket.service";
 
 export const metadata: Metadata = {
-  title: "Detail Kantong",
+  title: "Detail Pos",
 };
 
 type BucketDetailPageProps = {
@@ -192,7 +192,7 @@ export default async function BucketDetailPage({
               />
             ) : (
               <p className="text-xs text-slate-500">
-                {bucket.expenseCount} catatan transaksi di kantong ini
+                {bucket.expenseCount} catatan transaksi di pos ini
               </p>
             )}
 
@@ -231,7 +231,7 @@ export default async function BucketDetailPage({
           showBucketBadge={false}
           defaultBucketId={bucket.id}
           emptyTitle={`Belum ada pengeluaran di ${bucket.name}`}
-          emptyDescription="Catat transaksi pertama di kantong ini untuk melihat sisa saldo berkurang otomatis."
+          emptyDescription="Catat transaksi pertama di pos ini untuk melihat sisa saldo berkurang otomatis."
         />
       </section>
     </div>

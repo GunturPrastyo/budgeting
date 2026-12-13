@@ -229,14 +229,14 @@ export function PeriodFormDialog({
           {mode === "create" && existingPeriods.length > 0 && (
             <div className="space-y-1.5">
               <Label htmlFor="copy-period-select">
-                Pengaturan Kantong Anggaran
+                Pengaturan Pos Anggaran
               </Label>
               <Select
                 value={copyFromPeriodId}
                 onValueChange={setCopyFromPeriodId}
               >
                 <SelectTrigger id="copy-period-select" className="h-10 rounded-xl">
-                  <SelectValue placeholder="Pilih pengaturan kantong" />
+                  <SelectValue placeholder="Pilih pengaturan pos" />
                 </SelectTrigger>
                 <SelectContent>
                   {existingPeriods.map((item) => {
@@ -265,7 +265,7 @@ export function PeriodFormDialog({
             <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs leading-relaxed text-emerald-950">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                Susunan kantong dari{" "}
+                Susunan pos dari{" "}
                 <strong>{selectedSourcePeriod.name}</strong> (nama, ikon, warna
                 &amp; nominal alokasi) otomatis dipakai ulang
                 {selectedSourcePeriod.bucketNames &&

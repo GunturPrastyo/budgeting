@@ -20,7 +20,7 @@ import { requireSessionUser } from "@/lib/session";
 import { getPeriodDashboardData } from "@/services/period.service";
 
 export const metadata: Metadata = {
-  title: "Kantong & Pemasukan",
+  title: "Pos & Pemasukan",
 };
 
 type BucketsPageProps = {
@@ -63,7 +63,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
       {/* Page Header */}
       <div className="space-y-1">
         <h1 className="text-xl font-bold tracking-tight text-slate-950">
-          Kantong &amp; Pemasukan
+          Pos &amp; Pemasukan
         </h1>
         <p className="text-xs text-slate-500">
           {activePeriod.name}
@@ -188,14 +188,14 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="text-[15px] font-bold tracking-tight text-slate-950">
-                Daftar Kantong
+                Daftar Pos
               </h2>
               <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
                 {summary.buckets.length}
               </span>
             </div>
             <p className="mt-1 w-[90%] text-xs leading-relaxed text-slate-500">
-              Pilih kantong untuk melihat mutasi atau mengubah alokasi.
+              Pilih pos untuk melihat mutasi atau mengubah alokasi.
             </p>
           </div>
           <div className="shrink-0">
@@ -210,8 +210,8 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
         {summary.buckets.length === 0 ? (
           <EmptyState
             icon={Layers}
-            title="Belum ada kantong anggaran"
-            description="Buat kantong seperti Uang Makan, Kebutuhan Rumah, atau Nabung untuk membagi pemasukan Anda."
+            title="Belum ada pos anggaran"
+            description="Buat pos seperti Uang Makan, Kebutuhan Rumah, atau Nabung untuk membagi pemasukan Anda."
             action={
               <BucketFormDialog
                 mode="create"

@@ -116,7 +116,7 @@ export function PeriodCard({ period }: PeriodCardProps) {
                     Hapus periode &ldquo;{period.name}&rdquo;?
                   </AlertDialogTitle>
                   <AlertDialogDescription>
-                    Seluruh pemasukan ({period.incomeCount}), kantong anggaran (
+                    Seluruh pemasukan ({period.incomeCount}), pos anggaran (
                     {period.bucketCount}), dan mutasi pengeluaran (
                     {period.expenseCount}) pada periode ini akan terhapus
                     permanen.
@@ -169,7 +169,7 @@ export function PeriodCard({ period }: PeriodCardProps) {
 
         <div className="mt-3.5 flex items-center justify-between gap-2 text-xs text-slate-500">
           <span>
-            {period.bucketCount} kantong
+            {period.bucketCount} pos
             <span className="mx-1.5 text-slate-300">|</span>
             {period.expenseCount} pengeluaran
           </span>

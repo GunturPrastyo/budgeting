@@ -80,7 +80,7 @@ export function QuickActionDock({
           }
         />
 
-        {/* 3. Pos / Kantong Baru */}
+        {/* 3. Pos Baru */}
         <BucketFormDialog
           mode="create"
           periodId={periodId}
