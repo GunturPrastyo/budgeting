@@ -73,7 +73,7 @@ export default async function DashboardPage({
       ? "border-rose-800 bg-rose-800 text-white"
       : summary.unallocatedIncome === 0 && summary.totalAvailable > 0
         ? "border-emerald-800 bg-emerald-800 text-white"
-        : "border-blue-900 bg-blue-900 text-white";
+        : "border-teal-800 bg-teal-800 text-white";
 
   return (
     <div className="space-y-5">

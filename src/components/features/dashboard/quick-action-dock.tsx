@@ -51,7 +51,7 @@ export function QuickActionDock({
               disabled={buckets.length === 0}
               className="group flex flex-col items-center gap-1.5 rounded-xl py-1 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-800 text-white transition-transform group-hover:scale-105 group-active:scale-95">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-800 text-white transition-transform group-hover:scale-105 group-active:scale-95">
                 <ReceiptText className="h-5 w-5" />
               </span>
               <span className="text-xs font-semibold text-slate-800">

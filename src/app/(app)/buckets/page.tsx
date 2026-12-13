@@ -111,7 +111,7 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
                   ? "bg-rose-600"
                   : isFullyAllocated
                     ? "bg-emerald-600"
-                    : "bg-blue-600"
+                    : "bg-teal-800"
               }`}
               style={{ width: `${clampedAllocation}%` }}
             />

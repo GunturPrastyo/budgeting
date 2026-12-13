@@ -64,7 +64,7 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
           href={homeHref}
           className="flex items-center gap-2 text-slate-950 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-800 text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-800 text-white">
             <Wallet className="h-4 w-4" />
           </span>
           <span className="text-sm font-bold tracking-tight text-slate-950">
@@ -81,7 +81,7 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
                   size="sm"
                   className="h-8 max-w-[140px] gap-1 rounded-full border-slate-200/80 bg-slate-50 px-2.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
                 >
-                  <Calendar className="h-3 w-3 shrink-0 text-blue-700" />
+                  <Calendar className="h-3 w-3 shrink-0 text-emerald-700" />
                   <span className="truncate">{currentPeriod.name}</span>
                   <ChevronDown className="h-3 w-3 shrink-0 text-slate-400" />
                 </Button>
@@ -125,7 +125,7 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 rounded-full bg-blue-900/10 text-[11px] font-bold text-blue-900 hover:bg-blue-900/15"
+                className="h-8 w-8 rounded-full bg-emerald-900/10 text-[11px] font-bold text-emerald-900 hover:bg-emerald-900/15"
                 aria-label="Menu akun"
               >
                 {initials}
