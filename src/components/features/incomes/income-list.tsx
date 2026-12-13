@@ -67,15 +67,15 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
         </p>
       )}
 
-      <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+      <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_6px_20px_-12px_rgba(15,23,42,0.12)]">
         {incomes.map((income) => (
           <div
             key={income.id}
-            className="flex flex-col gap-2 px-4 py-3.5"
+            className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-slate-50/70"
           >
             <div className="flex min-w-0 items-center gap-3">
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"
                 aria-hidden="true"
               >
                 <ArrowDownLeft className="h-4 w-4 stroke-[2.25px]" />
@@ -93,7 +93,7 @@ export function IncomeList({ periodId, incomes }: IncomeListProps) {
             </div>
 
             <div className="flex shrink-0 items-center gap-0.5 self-end">
-              <span className="mr-1 text-sm font-bold text-emerald-600 tabular-nums">
+              <span className="mr-1 text-sm font-bold text-emerald-700 tabular-nums">
                 +{formatIDR(income.amount)}
               </span>
 

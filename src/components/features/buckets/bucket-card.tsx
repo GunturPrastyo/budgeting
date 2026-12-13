@@ -64,39 +64,25 @@ export function BucketCard({
   return (
     <Link href={`/buckets/${bucket.id}`} className="group block">
       <Card
-        className="transition-all duration-150 group-hover:-translate-y-0.5 group-hover:shadow-lg"
-        style={{
-          backgroundImage: `linear-gradient(135deg, ${bucket.color}1a 0%, #ffffff 58%)`,
-        }}
+        className="border-slate-200/80 bg-white shadow-[0_6px_20px_-12px_rgba(15,23,42,0.12)] transition-all duration-150 group-hover:border-slate-300 group-hover:shadow-md"
+        style={{ borderLeftWidth: "4px", borderLeftColor: bucket.color }}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full"
-          style={{ backgroundColor: `${bucket.color}14` }}
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-6 -right-4 h-14 w-14 rounded-full"
-          style={{ backgroundColor: `${bucket.color}0d` }}
-        />
-        <CardContent className="relative p-4">
+        <CardContent className="p-4">
           <div className="flex flex-col gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white"
-                style={{
-                  backgroundColor: bucket.color,
-                }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
+                style={{ backgroundColor: bucket.color }}
                 aria-hidden="true"
               >
                 <BucketIcon
                   icon={bucket.icon}
                   systemKey={bucket.systemKey}
-                  className="h-5 w-5"
+                  className="h-4 w-4"
                 />
               </span>
 
-              <div className="min-w-0 space-y-1">
+              <div className="min-w-0 space-y-0.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <h3 className="truncate text-[15px] font-bold tracking-tight text-slate-950">
                     {bucket.name}
@@ -104,7 +90,7 @@ export function BucketCard({
                   {bucket.type === "SAVING" && (
                     <Badge
                       variant="outline"
-                      className="rounded-full border-emerald-200 bg-emerald-50 px-2 py-0 text-[11px] font-semibold text-emerald-700"
+                      className="rounded-full border-emerald-200 bg-emerald-50 px-2 py-0 text-[10px] font-semibold text-emerald-700"
                     >
                       Tabungan
                     </Badge>
@@ -112,7 +98,7 @@ export function BucketCard({
                   {bucket.isDailyFood && (
                     <Badge
                       variant="outline"
-                      className="rounded-full border-sky-200 bg-sky-50 px-2 py-0 text-[11px] font-semibold text-sky-700"
+                      className="rounded-full border-slate-200 bg-slate-100 px-2 py-0 text-[10px] font-semibold text-slate-700"
                     >
                       Harian
                     </Badge>
@@ -121,13 +107,13 @@ export function BucketCard({
 
                 <p className="text-xs text-slate-500">
                   Alokasi{" "}
-                  <span className="font-medium text-slate-700 tabular-nums">
+                  <span className="font-semibold text-slate-700 tabular-nums">
                     {formatIDR(bucket.allocatedAmount)}
                   </span>
                   {bucket.carryInAmount > 0 && (
                     <>
                       <span className="mx-1.5 text-slate-300">|</span>
-                      <span className="font-medium text-emerald-700 tabular-nums">
+                      <span className="font-semibold text-emerald-700 tabular-nums">
                         Bawaan {formatIDR(bucket.carryInAmount)}
                       </span>
                     </>
@@ -140,11 +126,11 @@ export function BucketCard({
 
             <div className="flex shrink-0 items-center gap-1 self-end text-right">
               <div>
-                <p className="text-[11px] font-medium text-slate-400">
+                <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                   Sisa Saldo
                 </p>
                 <p
-                  className={`mt-0.5 text-[15px] font-bold tracking-tight tabular-nums ${balanceTextClass}`}
+                  className={`mt-0.5 text-base font-bold tracking-tight tabular-nums ${balanceTextClass}`}
                 >
                   {formatIDR(bucket.remainingBalance)}
                 </p>
@@ -153,8 +139,8 @@ export function BucketCard({
             </div>
           </div>
 
-          <div className="mt-3.5 space-y-2">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.06]">
+          <div className="mt-3 space-y-2 rounded-xl bg-slate-50/90 px-3 py-2.5">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{
@@ -164,8 +150,8 @@ export function BucketCard({
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-slate-500 tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span className="font-medium text-slate-500 tabular-nums">
                 Terpakai {formatIDR(bucket.spentAmount)} ({bucket.usagePercent}%)
               </span>
 
@@ -175,7 +161,7 @@ export function BucketCard({
                 </span>
               ) : bucket.isDailyFood ? (
                 liveRemainingDays > 0 ? (
-                  <span className="font-semibold text-sky-700 tabular-nums">
+                  <span className="font-semibold text-slate-700 tabular-nums">
                     {formatIDR(liveSafeDailyAllowance)}/hari
                     <span className="mx-1.5 font-normal text-slate-300">|</span>
                     {liveRemainingDays} hari lagi

@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Calendar, ChevronDown, LogOut, Wallet } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  Check,
+  ChevronDown,
+  LogOut,
+  Wallet,
+} from "lucide-react";
 import { logoutAction } from "@/actions/auth.actions";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,58 +69,76 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
       <div className="flex h-14 items-center justify-between gap-2 px-4">
         <Link
           href={homeHref}
-          className="flex items-center gap-2 text-slate-950 transition-opacity hover:opacity-85"
+          aria-label="Beranda"
+          className="flex items-center text-slate-950 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-800 text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-white">
             <Wallet className="h-4 w-4" />
-          </span>
-          <span className="text-sm font-bold tracking-tight text-slate-950">
-            AlokasiPos
           </span>
         </Link>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {periods.length > 0 && currentPeriod && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 max-w-[140px] gap-1 rounded-full border-slate-200/80 bg-slate-50 px-2.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                  className="h-8 max-w-[165px] gap-1.5 rounded-full border-slate-200 bg-slate-100/90 px-3 text-[11px] font-semibold text-slate-800 shadow-none hover:border-slate-300 hover:bg-slate-200/70"
                 >
-                  <Calendar className="h-3 w-3 shrink-0 text-emerald-700" />
+                  <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-500" />
                   <span className="truncate">{currentPeriod.name}</span>
-                  <ChevronDown className="h-3 w-3 shrink-0 text-slate-400" />
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-56 rounded-2xl border-slate-200 bg-white text-slate-900 shadow-lg"
+                sideOffset={8}
+                className="w-60 rounded-2xl border border-slate-200/90 bg-white p-1.5 text-slate-900 shadow-xl shadow-slate-900/10"
               >
-                <DropdownMenuLabel className="text-xs font-medium text-slate-500">
-                  Pilih Periode Anggaran
+                <DropdownMenuLabel className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                  Periode Anggaran
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                {periods.map((period) => (
-                  <DropdownMenuItem
-                    key={period.id}
-                    onClick={() => handleSelectPeriod(period.id)}
-                    className={
-                      period.id === currentPeriod.id
-                        ? "bg-slate-100 font-semibold text-slate-950"
-                        : ""
-                    }
-                  >
-                    <span className="truncate">{period.name}</span>
-                  </DropdownMenuItem>
-                ))}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
+                <DropdownMenuSeparator className="my-1 bg-slate-100" />
+                <div className="space-y-0.5">
+                  {periods.map((period) => {
+                    const isSelected = period.id === currentPeriod.id;
+                    return (
+                      <DropdownMenuItem
+                        key={period.id}
+                        onClick={() => handleSelectPeriod(period.id)}
+                        className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors ${
+                          isSelected
+                            ? "bg-slate-100 font-semibold text-slate-950"
+                            : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Calendar
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              isSelected ? "text-slate-900" : "text-slate-400"
+                            }`}
+                          />
+                          <span className="truncate">{period.name}</span>
+                        </span>
+                        {isSelected && (
+                          <Check className="h-3.5 w-3.5 shrink-0 text-slate-900" />
+                        )}
+                      </DropdownMenuItem>
+                    );
+                  })}
+                </div>
+                <DropdownMenuSeparator className="my-1 bg-slate-100" />
+                <DropdownMenuItem
+                  asChild
+                  className="cursor-pointer rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700 focus:bg-slate-100 focus:text-slate-950"
+                >
                   <Link
                     href="/periods"
-                    className="font-medium text-sky-600 focus:text-sky-700"
+                    className="flex w-full items-center justify-between"
                   >
-                    Kelola semua periode
+                    <span>Kelola semua periode</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -125,7 +150,7 @@ export function AppHeader({ user, periods, activePeriodId }: AppHeaderProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 rounded-full bg-emerald-900/10 text-[11px] font-bold text-emerald-900 hover:bg-emerald-900/15"
+                className="h-8 w-8 rounded-full border border-slate-200/80 bg-slate-100 text-[11px] font-bold text-slate-700 hover:bg-slate-200/80"
                 aria-label="Menu akun"
               >
                 {initials}

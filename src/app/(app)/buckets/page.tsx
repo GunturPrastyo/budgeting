@@ -73,34 +73,30 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
       </div>
 
       {/* Allocation Health Card */}
-      <Card className="bg-linear-to-br from-sky-50 via-white to-indigo-50/60">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-sky-200/30"
-        />
-        <CardContent className="relative space-y-3.5 p-4">
-          <div className="flex flex-col gap-2.5">
+      <Card className="border-slate-200/80 bg-white shadow-[0_6px_20px_-12px_rgba(15,23,42,0.12)]">
+        <CardContent className="space-y-3.5 p-4">
+          <div className="flex flex-col gap-2">
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                 Progres Alokasi Pemasukan
               </p>
-              <p className="text-lg font-bold tracking-tight text-slate-950 tabular-nums">
+              <p className="text-xl font-bold tracking-tight text-slate-950 tabular-nums">
                 {formatIDR(summary.totalAllocated)}{" "}
-                <span className="text-xs font-normal text-slate-500">
-                  dari {formatIDR(summary.totalAvailable)}
+                <span className="text-xs font-medium text-slate-400">
+                  / {formatIDR(summary.totalAvailable)}
                 </span>
               </p>
             </div>
             <span
-              className={`self-end rounded-full px-2.5 py-1 text-xs font-bold tabular-nums ${
+              className={`self-end rounded-full border px-2.5 py-0.5 text-[11px] font-bold tabular-nums ${
                 isOverAllocated
-                  ? "bg-rose-50 text-rose-700"
+                  ? "border-rose-200 bg-rose-50 text-rose-700"
                   : isFullyAllocated
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-sky-50 text-sky-700"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-slate-100 text-slate-700"
               }`}
             >
-              {allocationPercent}%
+              {allocationPercent}% teralokasi
             </span>
           </div>
 
@@ -111,17 +107,25 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
                   ? "bg-rose-600"
                   : isFullyAllocated
                     ? "bg-emerald-600"
-                    : "bg-teal-800"
+                    : "bg-slate-900"
               }`}
               style={{ width: `${clampedAllocation}%` }}
             />
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
+          <div
+            className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs ${
+              isOverAllocated
+                ? "bg-rose-50 text-rose-700"
+                : isFullyAllocated
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-slate-50 text-slate-600"
+            }`}
+          >
             {isOverAllocated ? (
               <>
                 <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
-                <span className="text-rose-700">
+                <span>
                   Alokasi melebihi pemasukan sebesar{" "}
                   <strong className="font-semibold tabular-nums">
                     {formatIDR(Math.abs(summary.unallocatedIncome))}
@@ -132,14 +136,15 @@ export default async function BucketsPage({ searchParams }: BucketsPageProps) {
             ) : isFullyAllocated ? (
               <>
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                <span className="text-emerald-700">
+                <span className="font-medium">
                   Seluruh pemasukan telah teralokasi (Rp 0 tersisa).
                 </span>
               </>
             ) : (
-              <span className="text-slate-600">
-                Dana siap dialokasikan:{" "}
-                <strong className="font-bold text-sky-700 tabular-nums">
+              <span>
+                Dana siap dialokasikan{" "}
+                <span className="mx-1 text-slate-300">|</span>
+                <strong className="font-bold text-slate-900 tabular-nums">
                   {formatIDR(summary.unallocatedIncome)}
                 </strong>
               </span>
